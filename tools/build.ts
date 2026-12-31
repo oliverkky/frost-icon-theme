@@ -124,7 +124,7 @@ export async function build(): Promise<{ icons: number; files: number; deduped: 
 
   writeFileSync(join(THEME_DIR, "index.theme"), indexTheme(contexts, symbolic.length > 0));
   // The colour config travels with the theme, so an upgrade can offer to re-apply it.
-  if (custom) copyFileSync(custom.file, join(THEME_DIR, "frost-colors.json"));
+  if (custom) writeFileSync(join(THEME_DIR, "frost-colors.json"), JSON.stringify(custom.config, null, 2) + "\n");
   // GTK's cache speeds lookups up; KDE and COSMIC ignore it, and their distros may not ship the tool.
   if (Bun.which("gtk-update-icon-cache")) {
     const cache = Bun.spawnSync(["gtk-update-icon-cache", "-f", "-t", "-q", THEME_DIR]);

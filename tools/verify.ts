@@ -85,7 +85,7 @@ let bytes = 0;
 for (const f of walk(THEME_DIR)) {
   const rel = relative(THEME_DIR, f);
   const base = f.slice(f.lastIndexOf("/") + 1);
-  if (base === "index.theme" || base === "icon-theme.cache") continue;
+  if (base === "index.theme" || base === "icon-theme.cache" || rel === "frost-colors.json") continue;
   const symbolic = rel.startsWith(SYMBOLIC_DIR + "/") || rel.startsWith(SYMBOLIC_22_DIR + "/");
   // symbolic dirs: real files are *-symbolic.svg (lint); alias links may carry KDE tray names without the suffix
   if (symbolic ? !base.endsWith(".svg") || (!base.endsWith("-symbolic.svg") && !lstatSync(f).isSymbolicLink()) : !base.endsWith(".png")) fail(`dist: ${rel} — PNG only, except *-symbolic.svg in ${SYMBOLIC_DIR}[-22] (ADR-001/005)`);
@@ -131,19 +131,21 @@ const probe = Bun.spawnSync(["python3", join(ROOT, "tools/mime-probe.py")]);
 process.stdout.write(probe.stdout.toString());
 if (probe.exitCode !== 0) fail(`mime-probe failed ${probe.stderr.toString().trim()}`);
 
-// 7. KDE and Qt: the same names through KIconLoader (org.kde.Platform flatpak) and QIcon.fromTheme (PySide6 via uv).
+// 7. KDE and Qt: the same names through KIconLoader (native or Flatpak) and QIcon.fromTheme (PySide6 via uv).
 //    Skipped with a note when the runtime or uv is missing, so contributors without them can still verify.
-const has = (cmd: string[]) => Bun.spawnSync(cmd).exitCode === 0;
-if (has(["flatpak", "info", "org.kde.Platform//6.10"])) {
+const has = (cmd: string[]) => !!Bun.which(cmd[0]) && Bun.spawnSync(cmd).exitCode === 0;
+if (Bun.which("kiconfinder6") || has(["flatpak", "info", "org.kde.Platform//6.10"])) {
   const res = Bun.spawnSync(["sh", join(ROOT, "tools/kdelookup.sh")], { stdin: Buffer.from(names.join("\n")) });
   const rows = res.stdout.toString().trim().split("\n").map((l) => l.split("\t"));
   const own = join(DIST, ".kcfg/share/icons", THEME) + "/";
+  if (res.exitCode !== 0 || rows.length !== names.length) fail(`kde: incomplete lookup (${rows.length}/${names.length}): ${res.stderr.toString().trim()}`);
   for (const [n, path] of rows) if (!path?.startsWith(own)) fail(`kde: ${n} resolved to ${path || "nothing"}`);
   console.log(`kde: ${rows.length} names through KIconLoader → ${rows.filter(([, p]) => p?.startsWith(own)).length} from Frost`);
-} else console.log("kde: skipped (flatpak runtime org.kde.Platform//6.10 not installed)");
+} else console.log("kde: skipped (neither kiconfinder6 nor org.kde.Platform//6.10 installed)");
 if (has(["uv", "--version"])) {
+  // Use the SVG plugin bundled with PySide6. Host Qt plugins can target a different private ABI.
   const res = Bun.spawnSync(["uv", "run", "-q", "--with", "PySide6-Essentials", "python", join(ROOT, "tools/qtlookup.py"), DIST],
-    { stdin: Buffer.from(names.join("\n")), env: { ...process.env, QT_QPA_PLATFORM: "offscreen" } });
+    { stdin: Buffer.from(names.join("\n")), env: { ...process.env, QT_QPA_PLATFORM: "offscreen", QT_PLUGIN_PATH: "" } });
   if (res.exitCode !== 0) fail(`qt: qtlookup.py failed: ${res.stderr.toString().trim().slice(0, 300)}`);
   else {
     const rows: { name: string; found: boolean }[] = JSON.parse(res.stdout.toString());

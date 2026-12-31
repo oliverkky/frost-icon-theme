@@ -1,7 +1,7 @@
-// Contact sheet of the *built* PNGs: rows = icons, column groups = light / dark / wallpaper backgrounds.
+// Contact sheet of the *built* PNGs: rows = icons, column groups = light / dark window surfaces.
 //   bun run preview [--only a,b] [--size 256 | --sizes 16,24] [--scale 2] [--zoom 3] [--templates | --from-src]
 //                   [--colors FILE|PRESET]  (renders sources with a colour config, ADR-007; implies --from-src)
-//                   [--grid] [--wallpaper file.jpg] [--out path.png]
+//                   [--grid | --window] [--wallpaper file.jpg] [--out path.png]
 import { Resvg } from "@resvg/resvg-js";
 import sharp, { type OverlayOptions } from "sharp";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
@@ -12,7 +12,6 @@ import { renderPng, useColors } from "./build";
 const BACKGROUNDS = [
   { name: "light", fill: "#FAFAFB", ink: "#55575E" },
   { name: "dark", fill: "#1E1E22", ink: "#A8AAB2" },
-  { name: "wallpaper", fill: "", ink: "#FFFFFF" },
 ];
 
 type Entry = { label: string; png: (size: number, scale: number) => Promise<Buffer> };
@@ -20,7 +19,7 @@ type Entry = { label: string; png: (size: number, scale: number) => Promise<Buff
 function entries(): Entry[] {
   const only = flag("only")?.split(",");
   if (process.argv.includes("--templates")) {
-    return ["folder", "glass"].map((t) => {
+    return ["folder", "glass", "app", "page"].map((t) => {
       const src: Source = { context: "_templates", name: t, file: join(SRC, "_templates", `${t}.svg`), overrides: new Map() };
       return { label: `template: ${t}`, png: (size, scale) => renderPng(src, size, scale) };
     });
@@ -58,13 +57,20 @@ function wallpaperSvg(w: number, h: number, busy = true): string {
 
 async function backdrop(w: number, h: number, busy = true): Promise<Buffer> {
   const file = flag("wallpaper");
-  if (file) return sharp(file).resize(w, h, { fit: "cover" }).png().toBuffer();
+  if (file) return sharp(file).rotate().resize(w, h, { fit: "cover" }).png().toBuffer();
   return Buffer.from(new Resvg(wallpaperSvg(w, h, busy)).render().asPng());
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const text = (x: number, y: number, s: string, fill: string, size = 13, anchor = "start", weight = 500) =>
-  `<text x="${x}" y="${y}" fill="${fill}" font-family="Ubuntu Sans" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${esc(s)}</text>`;
+  `<text x="${x}" y="${y}" fill="${fill}" font-family="Ubuntu Sans, Noto Sans, DejaVu Sans, sans-serif" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${esc(s)}</text>`;
+
+// Keep the distinguishing suffix of long MIME types and reverse-DNS app IDs visible.
+function caption(name: string, limit: number) {
+  if (name.length <= limit) return name;
+  const short = name.replace(/^(?:application-(?:vnd\.|x-)?|org\.gnome\.|com\.[^.]+\.|net\.[^.]+\.)/, "");
+  return short.length <= limit ? short : "…" + short.slice(1 - limit);
+}
 
 async function sheet(list: Entry[], sizes: number[], scale: number) {
   const pad = 14, labelW = 190, headerH = 34;
@@ -76,12 +82,10 @@ async function sheet(list: Entry[], sizes: number[], scale: number) {
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
   BACKGROUNDS.forEach((bg, g) => {
     const x0 = labelW + g * groupW;
-    if (bg.fill) svg += `<rect x="${x0}" y="0" width="${groupW}" height="${H}" fill="${bg.fill}"/>`;
+    svg += `<rect x="${x0}" y="0" width="${groupW}" height="${H}" fill="${bg.fill}"/>`;
   });
   svg += "</svg>";
   const layers: OverlayOptions[] = [];
-  const wp = BACKGROUNDS.findIndex((b) => !b.fill);
-  layers.push({ input: await backdrop(groupW, H), left: labelW + wp * groupW, top: 0 });
 
   let labels = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">`;
   BACKGROUNDS.forEach((bg, g) => {
@@ -93,12 +97,13 @@ async function sheet(list: Entry[], sizes: number[], scale: number) {
   });
   for (const [r, e] of list.entries()) {
     const y0 = headerH + r * rowH;
-    labels += text(14, y0 + rowH / 2 + 5, e.label, "#2A2B30", 13);
+    labels += text(14, y0 + rowH / 2 + 5, caption(e.label, 21), "#2A2B30", 13);
+    const images = await Promise.all(sizes.map((size) => e.png(size, scale)));
     for (const g of BACKGROUNDS.keys()) {
       let x = labelW + g * groupW;
       for (const [i, s] of sizes.entries()) {
         const px = s * scale;
-        layers.push({ input: await e.png(s, scale), left: Math.round(x + (cellW[i] - px) / 2), top: Math.round(y0 + (rowH - px) / 2) });
+        layers.push({ input: images[i], left: Math.round(x + (cellW[i] - px) / 2), top: Math.round(y0 + (rowH - px) / 2) });
         x += cellW[i];
       }
     }
@@ -108,33 +113,66 @@ async function sheet(list: Entry[], sizes: number[], scale: number) {
   return sharp(Buffer.from(new Resvg(svg).render().asPng())).composite(layers);
 }
 
-/** Showcase layout for docs/preview.png: the whole set at 96 px on light, dark and wallpaper panels. */
+/** Showcase layout for docs/preview.png: the whole set at 96 px on light and dark panels. */
 async function grid(list: Entry[], size: number) {
   const cols = Math.min(8, list.length), cell = size + 56, labelH = 22, title = 40, gap = 0;
   const rows = Math.ceil(list.length / cols);
   const panelW = cols * cell + 48, panelH = title + rows * (cell + labelH) + 24;
   const W = panelW, H = panelH * BACKGROUNDS.length + gap;
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">`;
-  BACKGROUNDS.forEach((bg, p) => { if (bg.fill) svg += `<rect y="${p * panelH}" width="${W}" height="${panelH}" fill="${bg.fill}"/>`; });
+  BACKGROUNDS.forEach((bg, p) => { svg += `<rect y="${p * panelH}" width="${W}" height="${panelH}" fill="${bg.fill}"/>`; });
   svg += "</svg>";
   const layers: OverlayOptions[] = [];
-  const wp = BACKGROUNDS.findIndex((b) => !b.fill);
-  layers.push({ input: await backdrop(W, panelH, false), left: 0, top: wp * panelH });
   let labels = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">`;
   for (const [p, bg] of BACKGROUNDS.entries()) {
     const y0 = p * panelH;
-    if (!bg.fill) labels += `<rect x="16" y="${y0 + 10}" width="170" height="26" rx="13" fill="#000000" fill-opacity=".35"/>`;
     labels += text(24, y0 + 28, `Frost — ${bg.name}`, bg.ink, 15, "start", 600);
     for (const [i, e] of list.entries()) {
       const cx = 24 + (i % cols) * cell, cy = y0 + title + Math.floor(i / cols) * (cell + labelH);
       layers.push({ input: await e.png(size, 1), left: cx + 28, top: cy + 20 });
-      if (!bg.fill) labels += `<rect x="${cx + cell / 2 - e.label.length * 3.1 - 8}" y="${cy + cell - 3}" width="${e.label.length * 6.2 + 16}" height="18" rx="9" fill="#000000" fill-opacity=".35"/>`;
-      labels += text(cx + cell / 2, cy + cell + 10, e.label, bg.ink, 11, "middle", 400);
+      const label = caption(e.label, Math.floor((cell - 12) / 6));
+      labels += text(cx + cell / 2, cy + cell + 10, label, bg.ink, 11, "middle", 400);
     }
   }
   labels += "</svg>";
   layers.push({ input: Buffer.from(new Resvg(labels).render().asPng()), left: 0, top: 0 });
   return sharp(Buffer.from(new Resvg(svg).render().asPng())).composite(layers);
+}
+
+/** File manager comparison. Wallpaper stays outside the opaque content panes. */
+async function windows(list: Entry[]) {
+  const files = [
+    ["folder-documents", "Documents"], ["folder-download", "Downloads"], ["folder-music", "Music"], ["folder-pictures", "Pictures"],
+    ["application-pdf", "Itinerary.pdf"], ["image-jpeg", "Lake.jpg"], ["application-zip", "Archive.zip"], ["text-plain", "Notes.txt"],
+  ];
+  const width = 1264, height = 548, layers: OverlayOptions[] = [];
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">`;
+  const icons = await Promise.all(files.map(([name]) => {
+    const entry = list.find(e => e.label === name);
+    if (!entry) throw new Error("--window needs the full theme. Omit --only and --templates.");
+    return entry.png(96, 1);
+  }));
+  for (const [i, [surface, bar, ink]] of [
+    ["#1E1E1E", "#303030", "#FAFAFA"], ["#FFFFFF", "#F2F2F2", "#252525"],
+  ].entries()) {
+    const x = 56 + i * 592, y = 80;
+    svg += `<g transform="translate(${x} ${y})">
+      <rect x="-2" y="3" width="564" height="392" rx="20" fill="#000" opacity=".18"/>
+      <rect width="560" height="388" rx="16" fill="${surface}"/>
+      <path d="M0 56V16Q0 0 16 0H544Q560 0 560 16V56Z" fill="${bar}"/>
+      <g stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M34 22l-6 6 6 6"/><path d="M60 22l6 6-6 6" opacity=".35"/>
+        <circle cx="466" cy="26" r="6"/><path d="M471 31l5 5M503 23h12M503 28h12M503 33h12"/>
+      </g>${text(280, 34, "Home", ink, 17, "middle", 600)}`;
+    for (const [j, [, label]] of files.entries()) {
+      const cx = 82 + 132 * (j % 4), top = 78 + 152 * Math.floor(j / 4);
+      layers.push({ input: icons[j], left: x + cx - 48, top: y + top });
+      svg += text(cx, top + 117, label, ink, 14, "middle");
+    }
+    svg += "</g>";
+  }
+  layers.unshift({ input: Buffer.from(new Resvg(svg + "</svg>").render().asPng()), left: 0, top: 0 });
+  return sharp(await backdrop(width, height, false)).composite(layers);
 }
 
 if (import.meta.main) {
@@ -145,7 +183,13 @@ if (import.meta.main) {
   const sizes = single ? [Number(single)] : (flag("sizes")?.split(",").map(Number) ?? [16, 24, 48, 128]);
   const scale = Number(flag("scale") ?? 1);
   const out = flag("out") ?? join(DIST, "preview", "sheet.png");
-  let img = process.argv.includes("--grid") ? await grid(list, Number(single ?? 96)) : await sheet(list, sizes, scale);
+  let img = process.argv.includes("--window")
+    ? await windows(list)
+    : process.argv.includes("--grid") ? await grid(list, Number(single ?? 96)) : await sheet(list, sizes, scale);
+  if (flag("wallpaper") && !process.argv.includes("--window")) {
+    const { data, info } = await img.png().toBuffer({ resolveWithObject: true });
+    img = sharp(await backdrop(info.width + 96, info.height + 96)).composite([{ input: data, left: 48, top: 48 }]);
+  }
   const zoom = Number(flag("zoom") ?? 1);
   if (zoom > 1) {
     const buf = await img.png().toBuffer();
@@ -154,5 +198,5 @@ if (import.meta.main) {
   }
   mkdirSync(dirname(out), { recursive: true });
   await img.png({ compressionLevel: 9 }).toFile(out);
-  console.log(`preview: ${list.length} icon(s) → ${out.replace(process.cwd() + "/", "")}`);
+  console.log(`preview: ${process.argv.includes("--window") ? 8 : list.length} icon(s) → ${out.replace(process.cwd() + "/", "")}`);
 }

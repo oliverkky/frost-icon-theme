@@ -3,19 +3,19 @@
   <defs>
     <!-- palette token: red (light → deep) -->
     <linearGradient id="tint" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FF8E80"/>
-      <stop offset="1" stop-color="#EE3048"/>
+      <stop offset="0" stop-color="#FF807B"/>
+      <stop offset="1" stop-color="#D91D45"/>
     </linearGradient>
     <linearGradient id="plate-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".28"/>
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".13"/>
     </linearGradient>
     <linearGradient id="rim-stroke" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".70"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".12"/>
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".83"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".22"/>
     </linearGradient>
     <rect id="back-shape" x="12" y="12" width="104" height="104" rx="28" fill="url(#tint)"/>
-    <path id="plate-shape" d="M42 38h44a8 8 0 0 1 8 8v36a8 8 0 0 1 -8 8h-44a8 8 0 0 1 -8 -8v-36a8 8 0 0 1 8 -8z"/>
+    <path id="plate-shape" d="M46 40h36a8 8 0 0 1 8 8v32a8 8 0 0 1 -8 8H46a8 8 0 0 1 -8 -8V48a8 8 0 0 1 8 -8Z"/>
     <!-- size hints -->
     <path id="plate-shape-16" d="M0 0z"/>
     <path id="plate-shape-22" d="M0 0z"/>
@@ -30,12 +30,15 @@
   </defs>
 
   <ellipse id="shadow" cx="64" cy="113" rx="42" ry="4" fill="#000000" opacity=".12" filter="url(#blur-shadow)"/>
-  <use id="glow" xlink:href="#back-shape" transform="translate(0 4)" opacity=".35" filter="url(#blur-glow)"/>
+  <use id="glow" xlink:href="#back-shape" transform="translate(0 4)" opacity=".23" filter="url(#blur-glow)"/>
   <use id="back" xlink:href="#back-shape"/>
   <g id="frost" clip-path="url(#plate-clip)"><use xlink:href="#back-shape" filter="url(#blur-frost)"/></g>
   <use id="plate" xlink:href="#plate-shape" fill="url(#plate-fill)"/>
   <g id="rim" clip-path="url(#plate-clip)">
     <use xlink:href="#plate-shape" fill="none" stroke="url(#rim-stroke)" stroke-width="3"/>
   </g>
-  <g id="glyph"><path d="M22 44 V28 H38 M90 28 H106 V44 M106 84 V100 H90 M38 100 H22 V84" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 52 V76 M52 64 H76" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="glyph">
+    <path d="M26 44V30h14 M88 30h14v14 M102 84v14H88 M40 98H26V84" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M64 52v24 M52 64h24" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>

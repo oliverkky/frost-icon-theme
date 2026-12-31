@@ -60,11 +60,11 @@ async function logo(slug: string): Promise<string | null> {
 /** Wide wordmarks (Go) fill less of their 24×24 box, so they get a bigger box. */
 const MARK_BOX: Record<string, number> = { go: 52 };
 
-/** Folder source with a 24×24 Simple Icons path as the white glyph, centred on the flap (64, 84). */
+/** Folder source with a 24×24 Simple Icons path as the white glyph, centred on the flap (64, 78). */
 function folderWithMark(d: string, slug: string): string {
   const folder = readFileSync(join(ROOT, "src/places/folder.svg"), "utf8");
   const k = (MARK_BOX[slug] ?? 44) / 24;
-  const glyph = `<g id="glyph"><path d="${d}" fill="#FFFFFF" transform="translate(${64 - 12 * k} ${84 - 12 * k}) scale(${k})"/></g>`;
+  const glyph = `<g id="glyph"><path d="${d}" fill="#FFFFFF" transform="translate(${64 - 12 * k} ${78 - 12 * k}) scale(${k})"/></g>`;
   return folder.replace('<g id="glyph"/>', glyph);
 }
 
@@ -123,9 +123,9 @@ function soft(hex: string): string {
 /** A loose cluster of WHITE marks on the flap (owner's mock, 2026-09-19): the first (the framework) largest,
  *  the rest smaller and slightly tilted around it, never overlapping (white on white would merge). */
 const SLOTS: [number, number, number, number][][] = [  // [cx, cy, size, rotate°] per count (max 3)
-  [[64, 84, 40, 0]],
-  [[48, 86, 36, -8], [86, 80, 30, 8]],
-  [[42, 86, 36, -8], [78, 70, 27, 8], [96, 97, 25, -6]],
+  [[64, 78, 40, 0]],
+  [[48, 80, 36, -8], [86, 74, 30, 8]],
+  [[42, 80, 36, -8], [78, 64, 27, 8], [96, 91, 25, -6]],
 ];
 
 async function stackSvg(slugs: string[]): Promise<string | null> {
@@ -139,7 +139,7 @@ async function stackSvg(slugs: string[]): Promise<string | null> {
     `<g id="glyph-${size}" transform="scale(${(128 / size).toFixed(4)})">${place(marks[0], cx, cy, px, 0)}</g>`;
   const folder = readFileSync(join(ROOT, "src/places/folder.svg"), "utf8");
   return folder.replace('<g id="glyph"/>', `<g id="glyph">${g}</g>`)
-    .replace('    <clipPath id="plate-clip">', small(16, 8, 9.5, 7) + "\n" + small(22, 11, 14.5, 7) + "\n" + small(24, 12, 16, 8) + "\n    <clipPath id=\"plate-clip\">");
+    .replace('    <clipPath id="plate-clip">', small(16, 8, 9.5, 7) + "\n" + small(22, 11, 13.5, 7) + "\n" + small(24, 12, 15, 8) + "\n    <clipPath id=\"plate-clip\">");
 }
 
 /** Render every stack combination in local/stacks.json into target/…/places. */

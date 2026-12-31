@@ -62,7 +62,6 @@ def poly(*pts):
     return "M" + "L".join(f"{f(x)} {f(y)}" for x, y in pts) + "z"
 
 
-
 def thick(points, w=2.0, round_=True):
     """A 'stroke' as filled geometry: one quad per segment (+ round joins/caps). Put in a group for opacity."""
     parts = []
@@ -74,36 +73,6 @@ def thick(points, w=2.0, round_=True):
     if round_:
         parts += [circle(x, y, w / 2) for x, y in points]
     return "".join(parts)
-
-
-def cells(rows, x0, y0):
-    """Pixel art → path: `rows` is a list of strings ('#' = on); merged into horizontal runs on whole pixels."""
-    d = ""
-    for j, row in enumerate(rows):
-        i = 0
-        while i < len(row):
-            if row[i] == "#":
-                k = i
-                while k < len(row) and row[k] == "#":
-                    k += 1
-                d += rect(x0 + i, y0 + j, k - i, 1)
-                i = k
-            else:
-                i += 1
-    return d
-
-
-def dilate(rows):
-    """Grow a pixel mask by 1 px in every direction (for a 1-px moat); returns rows padded by 1 on each side."""
-    h, w = len(rows), len(rows[0])
-    out = [["." for _ in range(w + 2)] for _ in range(h + 2)]
-    for j in range(h):
-        for i in range(w):
-            if rows[j][i] == "#":
-                for dj in (-1, 0, 1):
-                    for di in (-1, 0, 1):
-                        out[j + 1 + dj][i + 1 + di] = "#"
-    return ["".join(r) for r in out]
 
 
 # ── composition ──────────────────────────────────────────────────────────────
@@ -140,14 +109,6 @@ def off(glyph_d):
 
 # Shared marks — all on whole pixels.
 DOTS = rect(3, 13, 2, 2) + rect(7, 13, 2, 2) + rect(11, 13, 2, 2)  # "connecting"
-ABOVE_DOTS = '<clipPath id="above"><path d="M0 0H16V11.5H0z"/></clipPath>'  # glyph kept clear of the dot row
-
-
-def cross(cx, cy, a=0.85, L=2.5):
-    """A single 12-vertex '×' outline (no overlapping quads → no evenodd holes)."""
-    pts = [(-a, -L), (a, -L), (a, -a), (L, -a), (L, a), (a, a), (a, L), (-a, L), (-a, a), (-L, a), (-L, -a), (-a, -a)]
-    c = math.cos(math.radians(45))
-    return poly(*[(cx + (x - y) * c, cy + (x + y) * c) for x, y in pts])
 
 
 def cut_badge(cx=12, cy=12, r=4):  # the × (10..16) sits inside this disc + gap too
@@ -162,13 +123,11 @@ def badge_bang(cls):
 
 
 def badge_x():
-    """A solid 2-px-armed × across 5 px (no disc) — reads as × at 16 px."""
-    return f'<path {FG} d="{cells(["##..##", ".####.", "..##..", "..##..", ".####.", "##..##"], 10, 10)}"/>'
+    """Rounded diagonal arms with a full pixel of clearance from the disconnected glyph."""
+    return g(thick([(10.5, 10.5), (14.5, 14.5)]) + thick([(10.5, 14.5), (14.5, 10.5)]))
 
 
-def with_badge(glyph_svg_part, badge, shrink=False):
-    """glyph (already-built markup) cut around the badge (+1-px gap). `shrink` is unused: families that
-    need room pass a hand-drawn 13-px glyph instead of scaling (scaling leaves half-pixel edges)."""
+def with_badge(glyph_svg_part, badge):
     return svg(f'<g clip-path="url(#cutb)">{glyph_svg_part}</g>' + badge, cut_badge())
 
 
@@ -198,19 +157,21 @@ ICONS["network-wireless-connected-symbolic"] = wifi(4)
 ICONS["network-wireless-acquiring-symbolic"] = svg(
     f'<g transform="translate(0 -2)"><g opacity="{DIM}"><path d="{WIFI_ALL}" {FG}/></g></g>' + g(DOTS))
 ICONS["network-wireless-disabled-symbolic"] = off(WIFI_ALL)
-ICONS["network-wireless-offline-symbolic"] = with_badge(g(WIFI_ALL, dim=True), badge_x())
-ICONS["network-wireless-no-route-symbolic"] = with_badge(g(WIFI_ALL), badge_bang("warning"))
+# Two full bands leave room for a badge without cutting the signal tip.
+WIFI_BADGED = "".join(sector(6, 11, lo, hi, -40, 40) for lo, hi in [(0, 3), (4, 6), (7, 9)])
+ICONS["network-wireless-offline-symbolic"] = with_badge(g(WIFI_BADGED, dim=True), badge_x())
+ICONS["network-wireless-no-route-symbolic"] = with_badge(g(WIFI_BADGED), badge_bang("warning"))
 ICONS["network-wireless-encrypted-symbolic"] = with_badge(
-    g(WIFI_ALL), f'<path {FG} d="{cells([".###.", ".#.#.", "#####", "#####", "#####"], 10, 10)}"/>')
+    g(WIFI_BADGED), g(rect(9, 11, 6, 5, 1) + sector(12, 11, 1, 2.5, -90, 90)))
 ICONS["network-wireless-hotspot-symbolic"] = svg(g(
-    circle(8, 8, 2) + sector(8, 8, 4, 6, 225, 315) + sector(8, 8, 4, 6, 45, 135) +
-    sector(8, 8, 7, 8.5, 235, 305) + sector(8, 8, 7, 8.5, 55, 125)))
+    circle(8, 8, 2) + sector(8, 8, 3.5, 5, 225, 315) + sector(8, 8, 3.5, 5, 45, 135) +
+    sector(8, 8, 6.5, 8, 235, 305) + sector(8, 8, 6.5, 8, 55, 125)))
 
 # ── Wired: an ethernet port on whole pixels ───────────────────────────────────
 # Wired: an RJ45 socket profile — 2-px wall, the clip notch stepped into the outline (never touched by a badge).
 RJ45 = "M2 2H14V11H11V13H5V11H2Z" + "M4 4V9H7V11H9V9H12V4Z"
 PORT = f'<path fill-rule="evenodd" {FG} d="{RJ45}"/>'
-PORT_LOW = PORT  # fits rows 2–12 already
+PORT_LOW = f'<g transform="translate(0 -1)">{PORT}</g>'
 ICONS["network-wired-symbolic"] = svg(PORT)
 ICONS["network-wired-acquiring-symbolic"] = acquiring(PORT_LOW)
 ICONS["network-wired-no-route-symbolic"] = with_badge(PORT, badge_bang("warning"))
@@ -224,92 +185,75 @@ def keyhole(cx, cy, r, w, bottom):
             f"L{f(cx + w / 2)} {f(bottom)}L{f(cx - w / 2)} {f(bottom)}z")
 
 
-SHIELD_D = ("M8 1L13 2.7v4c0 2.7-2 4.6-5 5.3C5 11.3 3 9.4 3 6.7V2.7z"
-            "M8 3.1L11 4.1v2.6c0 1.7-1.2 2.9-3 3.4C6.2 9.6 5 8.4 5 6.7V4.1z")
-SHIELD = f'<path fill-rule="evenodd" {FG} d="{SHIELD_D}"/><path {FG} d="{rect(6, 4, 4, 3, 1.5)}{rect(7, 6, 2, 3)}"/>'
-SHIELD_LOW = SHIELD  # one shield, every state
-ICONS["network-vpn-symbolic"] = svg(f'<g transform="translate(0 2)">{SHIELD}</g>')  # centred; badge/dot variants stay raised
-ICONS["network-vpn-acquiring-symbolic"] = acquiring(SHIELD_LOW)
+SHIELD_D = "M8 0L14 2v4q0 4-6 6Q2 10 2 6V2Z" + keyhole(8, 5, 2, 2, 9)
+SHIELD = f'<path fill-rule="evenodd" {FG} d="{SHIELD_D}"/>'
+CENTER_SHIELD = f'<g transform="translate(0 2)">{SHIELD}</g>'
+ICONS["network-vpn-symbolic"] = svg(CENTER_SHIELD)
+ICONS["network-vpn-acquiring-symbolic"] = acquiring(SHIELD)
 ICONS["network-vpn-disabled-symbolic"] = svg(
-    f'<g opacity="{DIM}" clip-path="url(#cut)">{SHIELD}</g>' + g(thick(SLASH, 2)), cut_slash())
+    f'<g opacity="{DIM}" clip-path="url(#cut)">{CENTER_SHIELD}</g>' + g(thick(SLASH, 2)), cut_slash())
 ICONS["network-vpn-no-route-symbolic"] = with_badge(SHIELD, badge_bang("warning"))
 
 # ── Bluetooth: the rune, 2-px ─────────────────────────────────────────────────
-RUNE = thick([(4, 5), (11.5, 10.5), (8, 14), (8, 2), (11.5, 5.5), (4, 11)], 2)
+RUNE = thick([(3.5, 4.5), (12, 10.5), (8, 14), (8, 2), (12, 5.5), (3.5, 11.5)], 1.8)
 ICONS["bluetooth-active-symbolic"] = svg(g(RUNE))
 ICONS["bluetooth-symbolic"] = ICONS["bluetooth-active-symbolic"]
-ICONS["bluetooth-disabled-symbolic"] = svg(g(RUNE, dim=True, clip="cut") + g(thick(SLASH, 2)), cut_slash())
-RUNE_LOW = thick([(4, 4), (11, 8.5), (8, 11), (8, 1), (11, 3.5), (4, 8)], 2)
-ICONS["bluetooth-acquiring-symbolic"] = acquiring(f'<path d="{RUNE_LOW}" {FG}/>')
+ICONS["bluetooth-disabled-symbolic"] = off(RUNE)
+RUNE_LOW = thick([(3.5, 3.5), (12, 8.5), (8, 11), (8, 1), (12, 3.5), (3.5, 8.5)], 1.6)
+ICONS["bluetooth-acquiring-symbolic"] = acquiring(g(RUNE_LOW))
 
-# ── Volume (owner's design, 2026-09-24): a waveform, not a speaker cone. Five bars on whole pixels (2 px wide at
-#    x 1/4/7/10/13, 1-px gaps, round ends), the level is the amplitude, and muting flattens the wave to a single
-#    line. Vertical bars are the one shape that stays crisp at 16, 22, 32 and 96 px — the cone never did. Muted
-#    carries the desktop's error colour and over-amplified its warning colour, but each also changes shape (flat
-#    line / squared-off bars clipped at the ceiling), so the meaning survives where colour is flattened (COSMIC)
-#    or unavailable (§8, WCAG 1.4.1).
-BAR_W, BAR_X, BAR_GAP = 2, 1, 3
-def wave(heights, r=1.0):
-    """Five bars centred on y=8; even heights keep every edge on a whole pixel."""
-    return "".join(rect(BAR_X + i * BAR_GAP, 8 - h / 2, BAR_W, h, min(r, h / 2 - 0.25) if r else 0)
-                   for i, h in enumerate(heights))
+# ── Volume: keep the speaker fixed when the level changes. The wave crests
+#    land on whole columns with one clear column between neighbouring waves.
+SPEAKER = "M0 6Q0 5 1 5H2L5 2.4Q6 1.6 6 3V13Q6 14.4 5 13.6L2 11H1Q0 11 0 10Z"
+WAVES = [
+    "M7 5Q9 5.5 9 8T7 11Z",
+    sector(5, 8, 5, 7, 48, 132),
+    sector(5, 8, 8, 10, 48, 132),
+]
 
 
-ICONS["audio-volume-low-symbolic"] = svg(g(wave([4, 6, 8, 6, 4])))
-ICONS["audio-volume-medium-symbolic"] = svg(g(wave([4, 10, 12, 10, 4])))
-ICONS["audio-volume-high-symbolic"] = svg(g(wave([6, 12, 14, 12, 6])))
-# Over-amplified: every bar rails at the ceiling with square tops — a clipped signal. The flat line across all
-# five bars is the shape cue, so it still reads where the warning colour is flattened.
-ICONS["audio-volume-overamplified-symbolic"] = svg(g(wave([14, 14, 14, 14, 14], r=0), cls="warning"))
-# Muted: the wave gone flat, in the error colour. A 4-px bar, not a 2-px line: the desktop's red is only ~3:1 on
-# a dark panel (every neutral icon is 18:1), so the state needs the extra ink to hold its own in the bar.
-ICONS["audio-volume-muted-symbolic"] = svg(g(rect(1, 6, 14, 4, 2), cls="error"))
+def volume(level):
+    return svg(g(SPEAKER + "".join(WAVES[:level])))
 
-# ── Microphone (owner decisions 2026-09-19 and 2026-09-24): the Shell shows this indicator ONLY while an app is
-#    recording, so the whole icon is drawn in the in-use colour (`warning` = orange, GNOME's privacy colour) — clear
-#    under Dash to Panel too, whose panel does not get Yaru's `.privacy-indicator` CSS colour. (Trade-off: Settings
-#    ▸ Sound shows the same names, so the mic reads orange there too; `audio-input-microphone` stays neutral.)
-#    Redrawn centred and symmetric (the old capsule sat at x 1–7 and its arcs left the canvas): capsule, U cradle,
-#    stem, no foot bar (as Adwaita, Material, Fluent). The input level fills the capsule from the bottom like a
-#    meter (Adwaita's idiom), so the silhouette never moves. The cradle arms start below the capsule's widest row
-#    (105°–255°) so they cannot fuse with it, and the unlit part sits at 55 %: orange at 35 % disappears on a dark
-#    panel (≈2:1).
-MIC_CAPSULE = rect(5, 1, 6, 10, 3)
-MIC_BODY = sector(8, 8, 4, 6, 110, 250) + rect(7, 14, 2, 2)  # cradle (2-px wall) + stem, both ending on pixels
-MIC_ALL = MIC_CAPSULE + MIC_BODY
-MIC_LEVELS = {0: 8, 1: 4, 2: 1}  # low / medium / high: the capsule is solid from this whole-pixel row downwards
-MIC_DIM = ".55"
+
+SPEAKER_ALL = SPEAKER + "".join(WAVES)
+ICONS["audio-volume-low-symbolic"] = volume(1)
+ICONS["audio-volume-medium-symbolic"] = volume(2)
+ICONS["audio-volume-high-symbolic"] = volume(3)
+ICONS["audio-volume-overamplified-symbolic"] = with_badge(g(SPEAKER_ALL), badge_bang("warning"))
+ICONS["audio-volume-muted-symbolic"] = off(SPEAKER_ALL)
+
+# ── Microphone (owner decision 2026-09-19): the Shell shows this indicator ONLY while an app is recording, so the
+#    whole icon is drawn in the in-use colour (`warning` = orange, GNOME's privacy colour) — clear under Dash to
+#    Panel too, whose panel does not get Yaru's `.privacy-indicator` CSS colour. Shape: a solid mic + two sound arcs
+#    (as Yaru), the input level lit arc by arc (low: both dim, medium: one, high: both). Muted = neutral + slash.
+MIC = rect(3, 1, 4, 8, 2) + sector(5, 7, 3.25, 5, 90, 270) + rect(4, 11, 2, 4) + rect(2, 14, 6, 2, 1)
+MIC_ARCS = [sector(5, 6, 6.25, 8, 55, 125), sector(5, 6, 9.25, 11, 58, 122)]
 
 
 def mic(level, live=True):
-    """Solid mic; the capsule above the level line drops to 55 %, the rest stays full strength."""
+    lit, dim = "".join(MIC_ARCS[:level]), "".join(MIC_ARCS[level:])
     cls = "warning" if live else None
-    top = MIC_LEVELS[level]
-    if top == 1:
-        return svg(g(MIC_ALL, cls=cls))
-    clip = f'<clipPath id="lit"><path d="{rect(5, top, 6, 11 - top)}"/></clipPath>'
-    unlit = f'<g opacity="{MIC_DIM}">{g(MIC_CAPSULE, cls=cls)}</g>'
-    return svg(g(MIC_BODY, cls=cls) + unlit + g(MIC_CAPSULE, cls=cls, clip="lit"), clip)
+    return svg(g(MIC, cls=cls) + (g(lit, cls=cls) if lit else "") + (g(dim, dim=True, cls=cls) if dim else ""))
 
 
 ICONS["microphone-sensitivity-low-symbolic"] = mic(0)
 ICONS["microphone-sensitivity-medium-symbolic"] = mic(1)
 ICONS["microphone-sensitivity-high-symbolic"] = mic(2)
-ICONS["microphone-sensitivity-muted-symbolic"] = off(MIC_ALL)
+ICONS["microphone-sensitivity-muted-symbolic"] = off(MIC + "".join(MIC_ARCS))
 ICONS["audio-input-microphone-symbolic"] = mic(2, live=False)  # device icon (Settings, lists): not "in use"
 
-# ── Battery: 1-px frame on whole pixels; the level is NEVER covered. Charging/plug marks
-#    replace the terminal cap to the right of the body instead of cutting the fill. ─────────────
-B_FRAME = rect(0, 3, 13, 10, 2) + rect(1, 4, 11, 8, 1)  # body x 0–13, inner x 1–12
-B_CAP = rect(13, 6, 2, 4, 1)
-FILL_X, FILL_Y, FILL_W, FILL_H = 2, 5, 9, 6  # 9-px fill track: 20 % → 1 col … 100 % → 9 cols
-# Power marks are pixel BADGES on the body's bottom-right corner (like the "!"/× badges, and like Adwaita):
-# the frame and fill are cut by a 1-px moat around the mark, the fill itself is untouched — so the level reads
-# at every percentage and the mark keeps its shape.
-BOLT_M = ["...##", "..##.", ".##..", "#####", "..##.", ".##.."]   # x 11–16, y 10–16 (bar on row 13, below the frame)
-PLUG_M = ["#.#", "#.#", "###", "###", ".#.", ".#."]                # x 13–16, y 10–16 (clear of the frame edge)
-CHECK_M = [".....##", "....##.", "##.##..", ".###...", "..#...."]  # 2-px strokes, x 9–16, y 11–16
-BADGE_AT = {"charging": (BOLT_M, 11, 10), "plugged-in": (PLUG_M, 13, 10), "charged": (CHECK_M, 9, 11)}
+# ── Battery: 1-px frame, flat terminal join and a 9-column fill track.
+B_FRAME = rect(0, 3, 13, 10, 2) + rect(1, 4, 11, 8, 1)
+B_CAP = "M13 6H14Q15 6 15 7V9Q15 10 14 10H13Z"
+FILL_X, FILL_Y, FILL_W, FILL_H = 2, 5, 9, 6
+# The corner cutouts clear the frame without clipping the level fill.
+BADGES = {
+    "charging": ("M15.8 9L10 13.5H12.5L11.2 16L16 11.5H14.5Z", "M9 12H10L14 8H16V16H9Z", "success"),
+    "plugged-in": ("M12 10H13V12H15V10H16V13Q16 14.5 14.5 14.5V16H13.5V14.5Q12 14.5 12 13Z",
+                   rect(11, 9, 5, 7), None),
+    "charged": (thick([(9.5, 13), (11.5, 15), (15, 11.5)], 1.8), "M8 11H12L14 9H16V16H8Z", "success"),
+}
 BANG = rect(5, 5, 2, 3) + rect(5, 9, 2, 2)  # centred in the 11-px interior
 
 
@@ -324,13 +268,11 @@ def battery(level, state=""):
     elif w:
         cls = "warning" if level == 20 and not state else ("success" if state == "charged" else None)
         body.append(f'<path {FG}{klass(cls)} d="{rect(FILL_X, FILL_Y, w, FILL_H)}"/>')
-    if state not in BADGE_AT:
+    if state not in BADGES:
         return svg("".join(body))
-    mask, x0, y0 = BADGE_AT[state]
-    moat = cells(dilate(mask), x0 - 1, y0 - 1)
+    mark, moat, mark_cls = BADGES[state]
     defs = f'<clipPath id="moat"><path clip-rule="evenodd" fill-rule="evenodd" d="M0 0H16V16H0z{moat}"/></clipPath>'
-    mark_cls = {"charging": "success", "charged": "success"}.get(state)
-    return svg(f'<g clip-path="url(#moat)">{"".join(body)}</g><path{klass(mark_cls)} {FG} d="{cells(mask, x0, y0)}"/>', defs)
+    return svg(f'<g clip-path="url(#moat)">{"".join(body)}</g>' + g(mark, cls=mark_cls), defs)
 
 
 for lv in range(0, 101, 10):
@@ -368,13 +310,13 @@ PLANE = ("M7.1 1.6c0-.9 1.8-.9 1.8 0v4.3l5.6 3.3v1.7l-5.6-1.6v3.1l1.7 1.3v1.3L8 
          "l-5.6 1.6V9.2l5.6-3.3z")
 ICONS["airplane-mode-symbolic"] = svg(g(PLANE))
 ICONS["airplane-mode-disabled-symbolic"] = off(PLANE)
-BELL = ("M8 1.5c-2.6 0-4.3 2-4.3 4.5v3.2L2.3 11.4v1h11.4v-1L12.3 9.2V6c0-2.5-1.7-4.5-4.3-4.5z" + rect(6.4, 13, 3.2, 2, 1))
+BELL = ("M8 1C5.3 1 3.5 3 3.5 6V9L2 11Q1.5 12 3 12H13Q14.5 12 14 11L12.5 9V6C12.5 3 10.7 1 8 1Z" + rect(6, 13, 4, 2, 1))
 ICONS["notifications-symbolic"] = svg(g(BELL))
 ICONS["notifications-disabled-symbolic"] = off(BELL)
-GAUGE = sector(8, 10, 4.3, 6.5, -90, 90)
-ICONS["power-profile-balanced-symbolic"] = svg(g(GAUGE) + g(thick([(8, 10), (8, 5.3)], 1.8)) + g(circle(8, 10, 1.6)))
+GAUGE = sector(8, 10, 5, 7, -100, 100)
+ICONS["power-profile-balanced-symbolic"] = svg(g(GAUGE) + g(thick([(8, 10), (8, 6.8)], 1.8)) + g(circle(8, 10, 1.6)))
 ICONS["power-profile-performance-symbolic"] = svg(
-    g(GAUGE) + g(thick([(8, 10), (11.6, 6.4)], 1.8)) + g(circle(8, 10, 1.6)))
+    g(GAUGE) + g(thick([(8, 10), (10.3, 7.7)], 1.8)) + g(circle(8, 10, 1.6)))
 ICONS["power-profile-power-saver-symbolic"] = svg(g(
     "M13.5 2.5C7 2.5 2.5 5.6 2.5 10.2c0 1.2.3 2.2.9 3.1L2.2 14.5l1 1 1.3-1.3c.8.5 1.8.8 2.9.8 4.7 0 6.1-4.6 6.1-12.5z"
     "M5.2 12.3l5.5-5.5.8.8-5.5 5.5z"))

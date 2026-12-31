@@ -158,7 +158,7 @@ function thickenGlyph(doc: Document, size: number, scale = 1) {
 }
 
 /** Glyph enlargement in the small-size generic re-layout (DESIGN §4). */
-const RELAYOUT_SCALE = 2;
+const RELAYOUT_SCALE = 4 / 3;
 
 const rectBox = (el: Element | null) =>
   el?.tagName === "rect"
@@ -196,11 +196,11 @@ function knockout(doc: Document) {
 }
 
 /**
- * The glyph colour on a knockout's white plate must read on white. Built-in yellow's deep (~1.9:1) borrows
- * orange's deep (2.7:1); any other ink under 2.5:1 (a light user colour) is darkened in OKLCH until it reaches 2.7:1.
+ * The glyph colour on a knockout's white plate must read on white. Built-in yellow borrows
+ * orange's deep; any other ink under 2.5:1 (a light user colour) is darkened in OKLCH until it reaches 2.7:1.
  */
 function knockoutInk(deep: string): string {
-  if (deep === "#FFAA1F") return "#FF7430";
+  if (deep === "#F49309") return "#ED551A";
   const c = toOklch(deep);
   if (!c) return deep;
   if (wcagContrast(deep, "#FFFFFF") >= 2.5) return deep;
@@ -220,8 +220,8 @@ function recentreOnBack(doc: Document, size: number, moveGlyph = true) {
   back!.setAttribute("width", String(128 - 2 * pad)); back!.setAttribute("height", String(128 - 2 * pad));
   back!.setAttribute("rx", String(Math.round((28 * size) / 128) * u));
   if (!moveGlyph) return;
-  // Generic glyphs are centred at plate centre + (2, −2) = (58, 74) so they clear the back's r20 corner.
-  const [cx, cy] = [plate[0] + plate[2] / 2 + 2, plate[1] + plate[3] / 2 - 2];
+  // Generic glyphs are centred at plate centre (58, 70).
+  const [cx, cy] = [plate[0] + plate[2] / 2, plate[1] + plate[3] / 2];
   const k = RELAYOUT_SCALE;
   const prev = glyph.getAttribute("transform") ?? "";
   glyph.setAttribute("transform", `translate(64 64) scale(${k}) translate(${-cx} ${-cy}) ${prev}`.trim());
@@ -278,7 +278,7 @@ export function derive(src: Source, size: number): string {
     const plate = byId(doc, "plate");
     plate?.setAttribute("fill", "#FFFFFF");
     // page family: a 40 % flap makes the pastel lower half too light for a white glyph — keep it at 20 %
-    plate?.setAttribute("fill-opacity", src.context === "mimetypes" ? ".20" : ".40");
+    plate?.setAttribute("fill-opacity", src.context === "mimetypes" ? ".20" : ".25");
     if (!hinted) thickenGlyph(doc, size);
   } else {
     remove(doc, "shadow", "glow", "frost", "lift", "plate", "rim");

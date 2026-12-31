@@ -54,6 +54,36 @@ pick colours while the real icons change in front of you, and copy the one comma
 
 ![Frost's own colours and the five presets, on light and dark](docs/colors.png)
 
+### Follow your wallpaper
+
+Frost can use the same Wallust palette as your desktop. Folders use the hue of `color4`,
+and the other eight gradients follow the remaining accents. White symbols stay white.
+The desktop still controls the colour of symbolic status icons.
+
+From a checkout with the build dependencies and Python 3 installed, run
+
+```sh
+bun run preview --colors wallust --window
+bun run build --colors wallust
+```
+
+These commands read `$XDG_CACHE_HOME/wallust/colors.json` (normally
+`~/.cache/wallust/colors.json`). Use `--colors "wallust:/path/to/colors.json"` for
+a different Wallust or pywal export. The file must contain `colors.color0` through
+`colors.color15` as hex colours. Each build saves the resolved gradients in
+`dist/Frost/frost-colors.json`. To follow changes, run the build from your
+wallpaper hook after Wallust writes its JSON, then install the refreshed theme.
+
+To try a photo without changing the desktop, install Wallust and ImageMagick and run
+
+```sh
+image="$HOME/Pictures/landscape.jpg"
+bun run preview --window --colors "wallust:$image" --wallpaper "$image"
+```
+
+This uses an isolated Wallust configuration with the wal backend and dark16 palette.
+The wallpaper frames two opaque file-manager windows. The icons render on the panes.
+
 **Ready-made sets** — one flag each:
 
 | Preset | What it does |
@@ -110,7 +140,7 @@ into PNGs (16–256 px, `@2x`), so it looks the same in GTK 4, GTK 3, Qt/KDE app
 <details><summary>Every size is checked, not just the big one</summary>
 
 ![Selected icons at 16, 24, 48 and 128 px](docs/preview-sizes.png)
-![The whole set on light, dark and wallpaper backgrounds](docs/preview.png)
+![The whole set on light and dark window surfaces](docs/preview.png)
 </details>
 
 ## The story behind it

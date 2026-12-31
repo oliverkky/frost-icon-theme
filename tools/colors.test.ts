@@ -60,3 +60,36 @@ test("a config survives the builder link encoding", async () => {
   expect(decodeConfig(encodeConfig(c))).toEqual(c);
   expect(encodeConfig(c)).toMatch(/^[A-Za-z0-9_-]+$/);
 });
+
+test("Wallust gradients follow the shell accent and keep white glyphs readable", async () => {
+  const { writeFileSync, mkdtempSync, rmSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const { resolve } = await import("./colors");
+  const { contrastOnWhite } = await import("./colors-core");
+  const dir = mkdtempSync(join(tmpdir(), "frost-wallust-"));
+  const file = join(dir, "colors.json");
+  try {
+    const colors = Object.fromEntries(Array.from({ length: 16 }, (_, i) => ["color" + i, "#777777"]));
+    for (const accent of ["#004400", "#FFFF00", "#000000", "#FFFFFF", "#3377DD"]) {
+      colors.color4 = accent;
+      writeFileSync(file, JSON.stringify({ colors }));
+      const { config, warnings } = resolve("wallust:" + file);
+      expect(warnings).toEqual([]);
+      expect(Object.keys(config.palette!).sort()).toEqual(palette().map(t => t.name).sort());
+      const pair = config.palette!.blue;
+      if (typeof pair === "string") throw new Error("expected a gradient");
+      expect(contrastOnWhite(pair.deep)).toBeGreaterThanOrEqual(3.5);
+      expect(contrastOnWhite(pair.light)).toBeLessThan(contrastOnWhite(pair.deep));
+      if (accent === "#004400" || accent === "#3377DD") {
+        const { converter } = await import("culori");
+        const hsl = converter("hsl");
+        expect(Math.abs(hsl(pair.deep)!.h! - hsl(accent)!.h!)).toBeLessThan(1);
+      }
+    }
+    writeFileSync(file, '{"colors":{}}');
+    expect(() => resolve("wallust:" + file)).toThrow("color4");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

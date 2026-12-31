@@ -41,7 +41,7 @@ export const validate = (cfg: unknown): string[] => validateWith(cfg, catalog())
 export type Resolved = { config: ColorConfig; file: string; warnings: string[]; recolor: (src: Source, svg: string) => string };
 
 export function presetPath(arg: string): string {
-  if (existsSync(arg)) return arg;
+  if (arg === "wallust" || arg.startsWith("wallust:") || existsSync(arg)) return arg;
   const preset = join(ROOT, "presets", `${arg.replace(/\.json$/, "")}.json`);
   if (existsSync(preset)) return preset;
   throw new Error(`--colors ${arg}: no such file, and no preset presets/${basename(preset)}`);
@@ -49,7 +49,15 @@ export function presetPath(arg: string): string {
 
 export function resolve(file: string): Resolved {
   let config: ColorConfig;
-  try { config = JSON.parse(readFileSync(file, "utf8")); } catch (e) { throw new Error(`${file}: not valid JSON (${(e as Error).message})`); }
+  if (file === "wallust" || file.startsWith("wallust:")) {
+    const input = file.slice("wallust:".length);
+    const args = input ? [input.endsWith(".json") ? "--json" : "--image", input] : [];
+    const result = Bun.spawnSync(["python3", join(ROOT, "tools/wallust.py"), ...args]);
+    if (result.exitCode !== 0) throw new Error(result.stderr.toString().trim());
+    config = JSON.parse(result.stdout.toString());
+  } else {
+    try { config = JSON.parse(readFileSync(file, "utf8")); } catch (e) { throw new Error(`${file}: not valid JSON (${(e as Error).message})`); }
+  }
   const errors = validate(config);
   if (errors.length) throw new Error(`${file}:\n  ${errors.join("\n  ")}`);
   const r = makeRecolor(config, palette());

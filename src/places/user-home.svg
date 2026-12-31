@@ -1,37 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
   <!-- Frost user-home — folder family with the house glyph.
-       Glyph box 44–84 × 64–104 (roof ≈ body height, as in the reference), centred on the flap (64, 84). -->
+       Glyph box 44–84 × 64–104 (roof ≈ body height, as in the reference), centred on the flap (64, 78). -->
   <defs>
     <linearGradient id="tint" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8CB8FF"/>
-      <stop offset="1" stop-color="#3F6DF5"/>
+      <stop offset="0" stop-color="#78ADFF"/>
+      <stop offset="1" stop-color="#2355E8"/>
     </linearGradient>
     <linearGradient id="plate-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".28"/>
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".13"/>
     </linearGradient>
     <linearGradient id="rim-stroke" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".70"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".12"/>
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".83"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".22"/>
     </linearGradient>
     <path id="back-shape" fill="url(#tint)"
-          d="M12 32 a12 12 0 0 1 12 -12 h22 c6 0 7.5 10 15 10 h43 a12 12 0 0 1 12 12 v58 a12 12 0 0 1 -12 12 h-80 a12 12 0 0 1 -12 -12 z"/>
-    <path id="plate-shape" d="M12 66 a10 10 0 0 1 10 -10 h84 a10 10 0 0 1 10 10 v34 a12 12 0 0 1 -12 12 h-80 a12 12 0 0 1 -12 -12 z"/>
+          d="M12 28 a12 12 0 0 1 12 -12 H46 C54 16 54 28 62 28 H104 a12 12 0 0 1 12 12 V100 a12 12 0 0 1 -12 12 h-80 a12 12 0 0 1 -12 -12 z"/>
+    <path id="plate-shape" d="M12 56 a12 12 0 0 1 12 -12 H104 a12 12 0 0 1 12 12 V100 a12 12 0 0 1 -12 12 h-80 a12 12 0 0 1 -12 -12 z"/>
     <!-- pixel-grid hints: derive() swaps these in at 16/22/24/32/48 px (DESIGN §4) -->
-    <path id="back-shape-16" d="M8 28 a12 12 0 0 1 12 -12 H56 V32 H108 a12 12 0 0 1 12 12 V100 a12 12 0 0 1 -12 12 H20 a12 12 0 0 1 -12 -12 Z"/>
+    <path id="back-shape-16" d="M8 28 a12 12 0 0 1 12 -12 H44 C52 16 52 32 60 32 H108 a12 12 0 0 1 12 12 V100 a12 12 0 0 1 -12 12 H20 a12 12 0 0 1 -12 -12 Z"/>
     <path id="back-shape-22" d="M11.636 29.091 a11.636 11.636 0 0 1 11.636 -11.636 H46.545 c6.051 0 7.564 11.636 15.127 11.636 H104.727 a11.636 11.636 0 0 1 11.636 11.636 V98.909 a11.636 11.636 0 0 1 -11.636 11.636 H23.273 a11.636 11.636 0 0 1 -11.636 -11.636 Z"/>
-    <path id="plate-shape-22" d="M11.636 64 a5.818 5.818 0 0 1 5.818 -5.818 H110.546 a5.818 5.818 0 0 1 5.818 5.818 V98.909 a11.636 11.636 0 0 1 -11.636 11.636 H23.273 a11.636 11.636 0 0 1 -11.636 -11.636 Z"/>
+    <path id="plate-shape-22" d="M11.636 58.182 a11.636 11.636 0 0 1 11.636 -11.636 H104.727 a11.636 11.636 0 0 1 11.636 11.636 V98.909 a11.636 11.636 0 0 1 -11.636 11.636 H23.273 a11.636 11.636 0 0 1 -11.636 -11.636 Z"/>
     <path id="back-shape-24" d="M10.667 26.667 a10.667 10.667 0 0 1 10.667 -10.667 H45.333 c5.973 0 7.467 10.667 14.933 10.667 H106.667 a10.667 10.667 0 0 1 10.667 10.667 V101.333 a10.667 10.667 0 0 1 -10.667 10.667 H21.333 a10.667 10.667 0 0 1 -10.667 -10.667 Z"/>
-    <path id="plate-shape-24" d="M10.667 64 a5.333 5.333 0 0 1 5.333 -5.333 H112 a5.333 5.333 0 0 1 5.333 5.333 V101.333 a10.667 10.667 0 0 1 -10.667 10.667 H21.333 a10.667 10.667 0 0 1 -10.667 -10.667 Z"/>
-    <path id="back-shape-32" d="M12 32 a12 12 0 0 1 12 -12 H46 c6.4 0 8 12 16 12 H104 a12 12 0 0 1 12 12 V100 a12 12 0 0 1 -12 12 H24 a12 12 0 0 1 -12 -12 Z"/>
-    <path id="plate-shape-32" d="M12 66 a10 10 0 0 1 10 -10 H106 a10 10 0 0 1 10 10 V100 a12 12 0 0 1 -12 12 H24 a12 12 0 0 1 -12 -12 Z"/>
-    <path id="back-shape-48" d="M10.667 29.333 a10.667 10.667 0 0 1 10.667 -10.667 H44 c5.867 0 7.333 10.667 14.667 10.667 H105.333 a12 12 0 0 1 12 12 V100 a12 12 0 0 1 -12 12 H22.667 a12 12 0 0 1 -12 -12 Z"/>
-    <path id="plate-shape-48" d="M10.667 65.333 a9.333 9.333 0 0 1 9.333 -9.333 H108 a9.333 9.333 0 0 1 9.333 9.333 V100 a12 12 0 0 1 -12 12 H22.667 a12 12 0 0 1 -12 -12 Z"/>
+    <path id="plate-shape-24" d="M10.667 53.333 a10.667 10.667 0 0 1 10.667 -10.667 H106.667 a10.667 10.667 0 0 1 10.667 10.667 V101.333 a10.667 10.667 0 0 1 -10.667 10.667 H21.333 a10.667 10.667 0 0 1 -10.667 -10.667 Z"/>
+    <path id="back-shape-32" d="M12 28 a12 12 0 0 1 12 -12 H46 C54 16 54 28 62 28 H104 a12 12 0 0 1 12 12 V100 a12 12 0 0 1 -12 12 H24 a12 12 0 0 1 -12 -12 Z"/>
+    <path id="plate-shape-32" d="M12 56 a12 12 0 0 1 12 -12 H104 a12 12 0 0 1 12 12 V100 a12 12 0 0 1 -12 12 H24 a12 12 0 0 1 -12 -12 Z"/>
+    <path id="back-shape-48" d="M10.667 26.667 a10.667 10.667 0 0 1 10.667 -10.667 H44 C52 16 52 26.667 60 26.667 H105.333 a12 12 0 0 1 12 12 V100 a12 12 0 0 1 -12 12 H22.667 a12 12 0 0 1 -12 -12 Z"/>
+    <path id="plate-shape-48" d="M10.667 54.667 a12 12 0 0 1 12 -12 H105.333 a12 12 0 0 1 12 12 V100 a12 12 0 0 1 -12 12 H22.667 a12 12 0 0 1 -12 -12 Z"/>
     <!-- glyph hints: drawn on the target pixel grid (units = pixels at that size) -->
-    <g id="glyph-16" transform="scale(8.0000)"><path d="M6 6 H10 L12 9 H4 Z" fill="#FFFFFF"/><rect x="5" y="9" width="6" height="3" fill="#FFFFFF" fill-opacity=".78"/><rect x="7" y="9" width="2" height="2" fill="#3F6DF5" fill-opacity=".55"/></g>
-    <g id="glyph-22" transform="scale(5.8182)"><path d="M9 11 H13 L15 14 H7 Z" fill="#FFFFFF"/><rect x="8" y="14" width="6" height="4" fill="#FFFFFF" fill-opacity=".78"/><rect x="10" y="14" width="2" height="2" fill="#3F6DF5" fill-opacity=".55"/></g>
-    <g id="glyph-24" transform="scale(5.3333)"><path d="M10 12 H14 L16 16 H8 Z" fill="#FFFFFF"/><rect x="9" y="16" width="6" height="4" fill="#FFFFFF" fill-opacity=".78"/><rect x="11" y="16" width="2" height="3" fill="#3F6DF5" fill-opacity=".55"/></g>
-    <g id="glyph-32" transform="scale(4.0000)"><path d="M13 16 H19 L21 21 H11 Z" fill="#FFFFFF"/><rect x="12" y="21" width="8" height="5" rx="1" fill="#FFFFFF" fill-opacity=".78"/><rect x="15" y="21" width="2" height="3" fill="#3F6DF5" fill-opacity=".55"/></g>
+    <g id="glyph-16" transform="scale(8.0000)"><path d="M8 5 l4 4 h-1 V13 H9 v-3 h-2 v3 H5 V9 h-1 Z" fill="#FFFFFF"/></g>
+    <g id="glyph-22" transform="scale(5.8182)"><path d="M11 9 l5 5 h-1 V17 H12 v-3 h-2 v3 H7 V14 h-1 Z" fill="#FFFFFF"/></g>
+    <g id="glyph-24" transform="scale(5.3333)"><path d="M12 10 l5 5 h-1 V19 H13 v-3 h-2 v3 H8 V15 h-1 Z" fill="#FFFFFF"/></g>
+    <g id="glyph-32" transform="scale(4.0000)"><path d="M16 13 l6 6 h-1 V25 H17 v-3 h-2 v3 H11 V19 h-1 Z" fill="#FFFFFF"/></g>
     <clipPath id="plate-clip"><use xlink:href="#plate-shape"/></clipPath>
     <filter id="blur-shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
     <filter id="blur-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
@@ -39,7 +39,7 @@
   </defs>
 
   <ellipse id="shadow" cx="64" cy="114" rx="44" ry="4" fill="#000000" opacity=".12" filter="url(#blur-shadow)"/>
-  <use id="glow" xlink:href="#back-shape" transform="translate(0 4)" opacity=".35" filter="url(#blur-glow)"/>
+  <use id="glow" xlink:href="#back-shape" transform="translate(0 4)" opacity=".23" filter="url(#blur-glow)"/>
   <use id="back" xlink:href="#back-shape"/>
   <g id="frost" clip-path="url(#plate-clip)"><use xlink:href="#back-shape" filter="url(#blur-frost)"/></g>
   <use id="plate" xlink:href="#plate-shape" fill="url(#plate-fill)"/>
@@ -47,9 +47,7 @@
     <use xlink:href="#plate-shape" fill="none" stroke="url(#rim-stroke)" stroke-width="3"/>
   </g>
   <!-- user-home glyph (owner-specified) — trapezoid roof, box body, door tucked under the roof line -->
-  <g id="glyph">
-    <path d="M54 64 H74 a3 3 0 0 1 2.9 2.2 L83.3 80.9 a2.4 2.4 0 0 1 -2.3 3.1 H47 a2.4 2.4 0 0 1 -2.3 -3.1 L51.1 66.2 A3 3 0 0 1 54 64 Z" fill="#FFFFFF"/>
-    <path d="M48 84 H80 V100 a4 4 0 0 1 -4 4 H52 a4 4 0 0 1 -4 -4 Z" fill="#FFFFFF" fill-opacity=".78"/>
-    <rect x="59" y="84" width="10" height="11" rx="1.5" fill="#3F6DF5" fill-opacity=".55"/>
+  <g id="glyph" transform="translate(64 78) scale(1.12) translate(-64 -84)">
+    <path d="M44 81 L61 65 Q64 62 67 65 L84 81 Q87 85 82 85 H80 V99 Q80 103 76 103 H69 V90 Q69 88 67 88 H61 Q59 88 59 90 V103 H52 Q48 103 48 99 V85 H46 Q41 85 44 81 Z" fill="#FFFFFF"/>
   </g>
 </svg>

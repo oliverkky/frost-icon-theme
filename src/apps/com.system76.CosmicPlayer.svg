@@ -3,34 +3,37 @@
   <defs>
     <!-- palette token: red (light → deep) -->
     <linearGradient id="tint" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FF8E80"/>
-      <stop offset="1" stop-color="#EE3048"/>
+      <stop offset="0" stop-color="#FF807B"/>
+      <stop offset="1" stop-color="#D91D45"/>
     </linearGradient>
     <linearGradient id="plate-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".28"/>
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".13"/>
     </linearGradient>
     <linearGradient id="rim-stroke" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".70"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".12"/>
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".83"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".22"/>
     </linearGradient>
     <rect id="back-shape" x="12" y="12" width="104" height="104" rx="28" fill="url(#tint)"/>
-    <path id="plate-shape" d="M30 37h68a10 10 0 0 1 10 10v35a10 10 0 0 1 -10 10h-68a10 10 0 0 1 -10 -10v-35a10 10 0 0 1 10 -10z"/>
+    <path id="plate-shape" d="M36 36h56a12 12 0 0 1 12 12v32a12 12 0 0 1 -12 12H36a12 12 0 0 1 -12 -12V48a12 12 0 0 1 12 -12z"/>
+    <g id="glyph-16" transform="scale(8)"><path d="M7 5l3 2 -3 1.5z M5 10h6v1H5z" fill="#FFFFFF"/></g>
     <clipPath id="plate-clip"><use xlink:href="#plate-shape"/></clipPath>
     <filter id="blur-shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
     <filter id="blur-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
     <filter id="blur-frost" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
     <path id="plate-shape-16" d="M32 32h64a8 8 0 0 1 8 8v48a8 8 0 0 1 -8 8h-64a8 8 0 0 1 -8 -8v-48a8 8 0 0 1 8 -8z"/>
-    <g id="glyph-16"><path d="M56 40h8v24h-8zM64 48h8v8h-8zM40 72h48v8h-48z" fill="#FFFFFF"/></g>
   </defs>
 
   <ellipse id="shadow" cx="64" cy="113" rx="42" ry="4" fill="#000000" opacity=".12" filter="url(#blur-shadow)"/>
-  <use id="glow" xlink:href="#back-shape" transform="translate(0 4)" opacity=".35" filter="url(#blur-glow)"/>
+  <use id="glow" xlink:href="#back-shape" transform="translate(0 4)" opacity=".23" filter="url(#blur-glow)"/>
   <use id="back" xlink:href="#back-shape"/>
   <g id="frost" clip-path="url(#plate-clip)"><use xlink:href="#back-shape" filter="url(#blur-frost)"/></g>
   <use id="plate" xlink:href="#plate-shape" fill="url(#plate-fill)"/>
   <g id="rim" clip-path="url(#plate-clip)">
     <use xlink:href="#plate-shape" fill="none" stroke="url(#rim-stroke)" stroke-width="3"/>
   </g>
-  <g id="glyph"><path d="M58 49 L58 65 L71 57 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/><path d="M38 80 H90" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></g>
+  <g id="glyph">
+    <path d="M59 49v16l13 -8Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M40 80h48" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>

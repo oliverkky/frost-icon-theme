@@ -29,7 +29,7 @@ const STATUS = ["network-wireless-signal-excellent", "network-wireless-signal-ok
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const text = (x: number, y: number, s: string, fill: string, size: number, weight = 500) =>
-  `<text x="${x * S}" y="${y * S}" fill="${fill}" font-family="Ubuntu Sans" font-size="${size * S}" font-weight="${weight}">${esc(s)}</text>`;
+  `<text x="${x * S}" y="${y * S}" fill="${fill}" font-family="Ubuntu Sans, Noto Sans, DejaVu Sans, sans-serif" font-size="${size * S}" font-weight="${weight}">${esc(s)}</text>`;
 
 /** A status icon the way GNOME Shell paints it on a dark bar: white, with the state colours (St defaults). */
 function statusPng(name: string, px: number): Buffer {
@@ -49,7 +49,7 @@ const layers: OverlayOptions[] = [];
 let labels = "";
 const perRow = Math.floor((W - 2 * M) / CELL);
 let y = M + 58;
-labels += text(M, M + 22, "Frost", INK, 30, 600) + text(M + 96, M + 22, "a frosted-glass icon theme for GNOME, KDE Plasma and COSMIC", SUB, 17, 400);
+labels += text(M, M + 22, "Frost", INK, 30, 600) + text(M + 110, M + 22, "a frosted-glass icon theme for GNOME, KDE Plasma and COSMIC", SUB, 17, 400);
 
 async function section(title: string, names: string[], rows: number) {
   labels += text(M, y + 18, title, SUB, 14, 500);

@@ -385,6 +385,9 @@
   "application-x-executable": [
     "application-x-sharedlib"
   ],
+  "application-certificate": [
+    "application-pkcs7-mime"
+  ],
   "text-markdown": [
     "text-x-markdown"
   ],
