@@ -1,184 +1,120 @@
 # Frost
 
-**A frosted-glass icon theme for Linux** — folders, apps, 134 file types and top-bar status icons, each one a
-vivid colour seen through a soft pane of frosted glass, with a crisp white symbol on top. For GNOME, KDE Plasma
-and COSMIC, in Frost's colours or [yours](#make-it-yours).
+A frosted-glass icon theme for Linux that can share your desktop’s wallpaper colours. Folders pick up your accent, apps and files use related gradients, and the desktop colours the symbolic status icons.
 
-![Frost in a Files window, dark and light](docs/hero.png)
+![A Wallust palette applied to the same folders and files in dark and light file-manager previews](docs/wallust.png)
+
+This fork of [Sayantan’s Frost](https://github.com/thissayantan/frost-icon-theme) adds Wallust support, aligns the folder and app templates, and redraws details that used to disappear at small sizes. It includes **18 places, 36 apps, 134 file types and 84 status icons**.
+
+[Theme overview](docs/showcase.png) · [Before and after](docs/frost-comparison.png) · [Size comparison](docs/preview-sizes.png) · [All file types](docs/preview-filetypes.png)
+
+## Install this fork
+
+Start with [Bun](https://bun.sh), Git and Python 3. On NixOS you can open a shell with the build tools and optional wallpaper dependencies first.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/thissayantan/frost-icon-theme/main/install.sh | sh
+nix shell nixpkgs#bun nixpkgs#python3 nixpkgs#gtk3 nixpkgs#wallust nixpkgs#imagemagick
+export LD_LIBRARY_PATH="$(nix build --no-link --print-out-paths nixpkgs#stdenv.cc.cc.lib)/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 ```
-Then pick **Frost** in *GNOME Tweaks → Appearance → Icons* (or run
-`gsettings set org.gnome.desktop.interface icon-theme 'Frost'`); on KDE, *System Settings → Colours & Themes →
-Icons*; on COSMIC, *Settings → Desktop → Appearance*.
 
-## Why Frost
-- **One glass language everywhere** — the same two shapes and a glyph for folders, places, apps and files.
-  No macOS lookalikes, no brand logos, no mixed styles.
-- **File types that say what they are** — JSON is `{ }`, Markdown is `M↓`, a lock file is a padlock, a
-  certificate is a rosette, a Dockerfile is a stack of crates. Colour tells the *kind*, and from 48 px a short
-  label (JSON, MD, PEM, LOCK, GO…) tells the exact type. [All 134 file types →](docs/preview-filetypes.png)
-- **Fixes for developer files** — GNOME types `bun.lock`, `.env`, Dockerfiles and `.gitignore` as plain text,
-  `.ts` as a Qt translation file and `go.mod` as a *tracker-music module*. The optional MIME add-on
-  (`--mime`) gives them real types, per user, reversibly.
-- **Top-bar status icons you can read** — Wi-Fi, VPN, Bluetooth, volume, microphone (orange while in use),
-  battery with charging/charged marks, night light: pixel-exact at 16 px, recoloured by GNOME Shell.
-- **Crisp at every size** — small sizes are hand-drawn on the pixel grid, not scaled down. HiDPI `@2x` included.
+Clone the fork and preview the default colours. The preview goes to `dist/preview/sheet.png`.
 
-![Before: Yaru. After: Frost](docs/before-after.png)
-
-## Install
-**One line** (downloads the latest release to `~/.local/share/icons/Frost`; never changes your theme):
 ```sh
-curl -fsSL https://raw.githubusercontent.com/thissayantan/frost-icon-theme/main/install.sh | sh
-# with the developer file-type fixes:
-curl -fsSL https://raw.githubusercontent.com/thissayantan/frost-icon-theme/main/install.sh | sh -s -- --mime
+git clone https://github.com/oliverkky/frost-icon-theme.git
+cd frost-icon-theme
+bun install --frozen-lockfile
+bun run preview --from-src --window
 ```
-Also on [gnome-look.org](https://www.gnome-look.org/p/2372226/).
 
-**Manual:** download `Frost-v*.tar.xz` from [Releases](https://github.com/thissayantan/frost-icon-theme/releases),
-extract it, and copy the `Frost` folder to `~/.local/share/icons/`.
-
-**Arch:** the one-liner works there too; an AUR package will follow once AUR registration reopens.
-
-**Recommended:** install [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) too
-(`sudo apt install papirus-icon-theme`). Frost only ships icons it has redrawn well; everything else falls back to
-Papirus, then Adwaita.
-
-**Uninstall:** `sh install.sh --uninstall` (removes the theme and the MIME add-on), then pick another icon theme.
-
-## Make it yours
-Prefer coral folders, a green JSON icon or everything in soft pastels? **[Open the colour builder](https://thissayantan.github.io/frost-icon-theme/)**,
-pick colours while the real icons change in front of you, and copy the one command it gives you.
-
-![Frost's own colours and the five presets, on light and dark](docs/colors.png)
-
-### Follow your wallpaper
-
-Frost can use the same Wallust palette as your desktop. Folders use the hue of `color4`,
-and the other eight gradients follow the remaining accents. White symbols stay white.
-The desktop still controls the colour of symbolic status icons.
-
-From a checkout with the build dependencies and Python 3 installed, run
+For the default palette, build and install with the commands below. For wallpaper colours, use the [Wallust build](#match-your-wallpaper) instead.
 
 ```sh
-bun run preview --colors wallust --window
+bun run build
+sh install.sh --from dist
+```
+
+Keep **`--from dist`** when installing this fork. It installs your local build. Running the installer without arguments downloads an upstream release.
+
+The installer replaces the current user’s `Frost` directory under `$XDG_DATA_HOME/icons` (usually `~/.local/share/icons`). Select **Frost** in your desktop’s icon settings. On GNOME you can also run `gsettings set org.gnome.desktop.interface icon-theme Frost`.
+
+- Add `--mime` to the install command for optional file associations for developer files such as `.env`, `bun.lock` and `go.mod`.
+- To uninstall, select another icon theme and run `sh install.sh --uninstall`.
+
+## Match your wallpaper
+
+### Use the palette your desktop already generated
+
+If Wallust writes `~/.cache/wallust/colors.json`, Frost can read it directly. It respects `XDG_CACHE_HOME`. Folders follow the hue of `color4`, and Frost adjusts gradient lightness to keep white symbols readable.
+
+```sh
+bun run preview --window --colors wallust
 bun run build --colors wallust
+sh install.sh --from dist
 ```
 
-These commands read `$XDG_CACHE_HOME/wallust/colors.json` (normally
-`~/.cache/wallust/colors.json`). Use `--colors "wallust:/path/to/colors.json"` for
-a different Wallust or pywal export. The file must contain `colors.color0` through
-`colors.color15` as hex colours. Each build saves the resolved gradients in
-`dist/Frost/frost-colors.json`. To follow changes, run the build from your
-wallpaper hook after Wallust writes its JSON, then install the refreshed theme.
+For another Wallust or pywal JSON export, use `--colors "wallust:/path/to/colors.json"`. The export should contain a `colors` object with `color0` through `color15` in `#RRGGBB` format.
 
-To try a photo without changing the desktop, install Wallust and ImageMagick and run
+### Try a different image
+
+With Wallust and ImageMagick installed, preview any local image without changing your desktop or terminal colours.
 
 ```sh
 image="$HOME/Pictures/landscape.jpg"
 bun run preview --window --colors "wallust:$image" --wallpaper "$image"
 ```
 
-This uses an isolated Wallust configuration with the wal backend and dark16 palette.
-The wallpaper frames two opaque file-manager windows. The icons render on the panes.
+`--colors` generates the palette. `--wallpaper` places the photo behind the preview windows. The folders sit on opaque light and dark surfaces. To keep the result, run `bun run build --colors "wallust:$image"` followed by `sh install.sh --from dist`.
 
-**Ready-made sets** — one flag each:
+### Refresh after a wallpaper change
 
-| Preset | What it does |
-|---|---|
-| `warm` | coral folders; apricot, amaranth and salmon in place of Frost's cool colours |
-| `forest` | sage folders; moss, terracotta and bark instead of blues and violets |
-| `ocean` | deep-water blue folders; lagoon teal and indigo accents |
-| `pastel` | lavender folders; soft, chalky colours everywhere |
-| `mono` | one quiet grey for every folder and file; apps keep their colour |
+Each build captures one palette and saves it in `dist/Frost/frost-colors.json`. To follow changes automatically, have your wallpaper manager run this from the checkout **after** it writes the new palette.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/thissayantan/frost-icon-theme/main/install.sh | sh -s -- --colors warm
+bun run build --colors wallust && sh install.sh --from dist
 ```
 
-**Your own colours** — a small `frost.colors.json`, written by the builder or by hand:
+Some apps cache icons until they restart. The separate NixOS integration for GTK and Quickshell updates the `Frost-Wallust` and `Frost-Apps` SVG themes together. If your system already runs `update-frost-theme`, use that hook alone. It reads this checkout from `~/proj/frost-icon-theme` or `FROST_CHECKOUT`.
+
+## Choose your own colours
+
+Use a [preset](presets) with `--colors warm`, `forest`, `ocean`, `pastel` or `mono`. For finer control, save a file such as `frost.colors.json` and change only the entries you want.
+
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/thissayantan/frost-icon-theme/main/schema/frost-colors.schema.json",
-  "folders": "coral",
-  "filetypes": { "json": "seagreen", "markdown": "#E8573C" },
-  "palette": { "violet": "#E52B50" },
-  "icons": { "user-home": "gold" }
+  "version": 1,
+  "folders": { "light": "#93C5FD", "deep": "#2455B8" },
+  "filetypes": { "json": "seagreen" },
+  "icons": { "user-home": "coral" }
 }
 ```
+
 ```sh
-sh install.sh --colors frost.colors.json          # a file
-sh install.sh --colors 'https://…/?c=…'           # a link from the colour builder (your colours are inside it)
-sh install.sh --colors https://…/my.colors.json   # a file on the web, e.g. a gist
+bun tools/colors.ts check frost.colors.json
+bun run preview --window --colors frost.colors.json
+bun run build --colors frost.colors.json
+sh install.sh --from dist
 ```
-- **One colour is enough.** Any CSS colour works (`coral`, `#E8573C`, `rgb(…)`, `oklch(…)`); Frost works out the
-  glass gradient from it. For exact control give both ends: `{ "light": "#FFD1C2", "deep": "#C2410C" }`.
-- **Change only what you name.** `folders` for every folder; `filetypes` for all file types or one kind (`json`,
-  `markdown`, `archive`, `image`…); `palette` swaps one of Frost's nine colours everywhere; `icons` targets one
-  icon. Everything else keeps Frost's colours.
-- **Mistakes are caught.** The `$schema` line gives your editor autocomplete; the installer says *did you mean
-  "folders"?* and warns when a colour is too light for the white symbols on top.
-- **What the installer does:** it explains every step and asks first. Custom colours are drawn on your machine,
-  so it downloads the source and uses [Bun](https://bun.sh) (installed only if you say yes), takes a minute or
-  two, and installs over `~/.local/share/icons/Frost`. It keeps your colours inside the theme, so an upgrade asks
-  whether to re-apply them. Back to Frost's own colours: run the plain one-liner.
 
-## Compatibility
-Made on **GNOME 50 / GTK 4.22, Ubuntu 26.04**; also made for **KDE Plasma 6** and **COSMIC**. The glass is baked
-into PNGs (16–256 px, `@2x`), so it looks the same in GTK 4, GTK 3, Qt/KDE apps and the GNOME Shell app grid.
-- **KDE Plasma:** pick Frost in *System Settings → Colours & Themes → Icons*. Tray icons follow your colour
-  scheme, drawn crisp at the tray's 22 px. Dolphin, Konsole, Kate, Okular, Gwenview, Spectacle, Discover, Ark,
-  Elisa, KDE Connect and more are covered; KDE's own logo stays KDE's.
-- **COSMIC:** pick Frost in *Settings → Desktop → Appearance*. COSMIC Files, Terminal, Settings, Edit, Store,
-  Player and Screenshot plus the panel's battery, Bluetooth and notification icons are covered.
-- Status icons are plain symbolic SVG, recoloured by GNOME Shell, KDE and COSMIC alike.
+A single CSS colour generates both gradient stops. Use `light` and `deep` for exact control. The [JSON schema](schema/frost-colors.schema.json) lists the available palette names, file categories and icons.
 
-![Frost in Dolphin on KDE Plasma 6](docs/kde-dolphin.png)
+## Artwork and development
 
-<details><summary>Every size is checked, not just the big one</summary>
+![Frost folders, application icons, file types and panel symbols](docs/showcase.png)
 
-![Selected icons at 16, 24, 48 and 128 px](docs/preview-sizes.png)
-![The whole set on light and dark window surfaces](docs/preview.png)
-</details>
+The standard build renders full-colour SVGs to PNG at nine sizes from 16 to 256 px, each at 1× and 2×. File labels appear at 48 px and above. Smaller icons use simplified shapes and pixel-aligned details. Symbolic icons stay as SVGs so the desktop can recolour them. Missing icons fall back through Papirus, Adwaita, Breeze and hicolor.
 
-## The story behind it
-Why the default icons bothered me, how the project-stack folder marks work, and what Linux actually thinks
-your files are (`.ts` is a Qt translation file, `go.mod` is tracker music):
-[dev.to](https://dev.to/thissayantan/linux-desktop-icons-are-dull-so-i-drew-a-better-set-and-made-it-free-5af0)
-· [Medium](https://medium.com/p/264f1286361b)
-· [LinkedIn](https://www.linkedin.com/pulse/linux-desktop-icons-dull-so-i-drew-better-set-made-free-sayantan-das-jlkef/)
-· [Show HN](https://news.ycombinator.com/item?id=49770157)
-
-## FAQ
-**Why isn't Firefox / Chrome / VS Code themed?** Frost never redraws trademarked logos. Brand apps keep their
-own icon (via Papirus), which is also what their makers ask for.
-
-**An icon I use is missing.** [Request it](https://github.com/thissayantan/frost-icon-theme/issues/new/choose) —
-include the app's `Icon=` name (from its `.desktop` file) or the file's type (`gio info -a standard::icon FILE`).
-
-## Build it yourself
-Requires [Bun](https://bun.sh) and Python 3.
 ```sh
-bun install
-bun run build           # src/**/*.svg → dist/Frost (PNG @1x/@2x, aliases, index.theme, icon cache)
-bun run verify          # lint + index.theme checks + real GTK, KDE (KIconLoader) and Qt lookup of every name
-bun run build --colors presets/warm.json   # a custom-colour build (preview first: bun run preview --colors warm)
-bun run install:local   # → ~/.local/share/icons/Frost (+ MIME add-on)
-bun run pack            # → dist/Frost-v<version>.tar.xz
+bun run lint
+bun run typecheck
+bun run test
+bun run preview --from-src --only folder,user-home,folder-download --sizes 16,24,48,128
+bun run verify
 ```
-Design rules: [`docs/DESIGN.md`](docs/DESIGN.md). Pipeline and decisions: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
-How to contribute: [`CONTRIBUTING.md`](CONTRIBUTING.md). Shipped vs inherited: [`docs/COVERAGE.md`](docs/COVERAGE.md).
 
-## Credits
-- Visual direction inspired by **Glassmorphism – Glass Icon set (Free)** by
-  [Kristaps Elsiņš / uibits](https://www.figma.com/community/file/1389159203053638214/glassmorphism-glass-icon-set-free)
-  (CC BY 4.0). Frost's artwork is original — no geometry was copied.
-- The Markdown mark (`M↓`) is by Dustin Curtis, public domain (CC0).
-- Fallback icons: [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme), Adwaita.
-  Rendering: [resvg](https://github.com/linebender/resvg).
-- Built with a lot of help from Claude Code (design reviews, pipeline, pixel hinting).
+Run `verify` after a build. It checks the generated theme, GTK lookups and MIME associations. It needs GTK 4 with Python GObject bindings, `gtk-update-icon-cache` and `update-mime-database`. KDE and Qt checks run when their tools are available.
 
-## License
-[MIT](LICENSE) — icons and tools alike. Use it, change it, ship it.
+[Contributing](CONTRIBUTING.md) · [Design guide](docs/DESIGN.md) · [Build pipeline](docs/ARCHITECTURE.md) · [Full icon gallery](docs/preview.png)
+
+## Credits and licence
+
+Frost is [MIT licensed](LICENSE). The original theme and tools are by [Sayantan](https://github.com/thissayantan). The visual direction was inspired by [Kristaps Elsiņš / uibits’ Glassmorphism icon set](https://www.figma.com/community/file/1389159203053638214/glassmorphism-glass-icon-set-free) (CC BY 4.0). The Markdown mark is by Dustin Curtis (CC0).
