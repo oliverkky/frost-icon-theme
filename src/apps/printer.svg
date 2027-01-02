@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Frost printer — printer and output tray -->
+  <defs>
+    <!-- palette token: graphite (light → deep) -->
+    <linearGradient id="tint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ACB9CC"/>
+      <stop offset="1" stop-color="#566680"/>
+    </linearGradient>
+    <linearGradient id="plate-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".13"/>
+    </linearGradient>
+    <linearGradient id="rim-stroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".83"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".22"/>
+    </linearGradient>
+    <rect id="back-shape" x="12" y="12" width="104" height="104" rx="28" fill="url(#tint)"/>
+    <path id="plate-shape" d="M38 43V26Q38 22 42 22H86Q90 22 90 26V43H95Q106 43 106 54V79Q106 89 96 89H90V102Q90 106 86 106H42Q38 106 38 102V89H32Q22 89 22 79V54Q22 43 33 43Z"/>
+    <g id="glyph-16" transform="scale(8)"><path d="M6 5H10V6H6Z M5 8H11V9H5Z M6 10H10V11H6Z" fill="#FFFFFF" fill-rule="evenodd"/><circle cx="11" cy="7" r="0.6" fill="#FFFFFF"/></g>
+    <mask id="plate-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><use xlink:href="#plate-shape" fill="#FFFFFF"/></mask>
+    <filter id="blur-shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="blur-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="blur-frost" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+
+  <ellipse id="shadow" cx="64" cy="113" rx="42" ry="4" fill="#000000" opacity=".12" filter="url(#blur-shadow)"/>
+  <use id="glow" xlink:href="#back-shape" transform="translate(0 4)" opacity=".23" filter="url(#blur-glow)"/>
+  <use id="back" xlink:href="#back-shape"/>
+  <g id="frost" mask="url(#plate-mask)"><rect width="128" height="128" fill="none"/><use xlink:href="#back-shape" filter="url(#blur-frost)"/></g>
+  <use id="plate" xlink:href="#plate-shape" fill="url(#plate-fill)"/>
+  <g id="rim" mask="url(#plate-mask)">
+    <use xlink:href="#plate-shape" fill="none" stroke="url(#rim-stroke)" stroke-width="3"/>
+  </g>
+  <g id="glyph">
+    <path d="M47 42H81M40 72H88M50 86H78M50 96H67" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="89" cy="57" r="4" fill="#FFFFFF"/>
+  </g>
+</svg>

@@ -27,9 +27,9 @@ an outline and without greying the glass itself (the mask keeps it off the plate
 families don't need it — their plate sits entirely inside the back shape. Chosen over a cooler plate
 tint because the tint muddied the plate on dark backgrounds.
 
-In the folder and page families the plate sits entirely inside a one-colour back, so `frost` is
-visually inert there; it stays in the source (harmless, and consistent anatomy) and the glass reads through
-the plate gradient and rim instead.
+Use the white plate silhouette as an SVG mask for the frost and inner rim. Qt SVG ignores
+clip paths here, which leaves the outer half of the rim visible. Keep the unpainted 128 × 128
+rectangle inside the frost group so Qt gives the blur room to spread to the edge of the plate.
 
 Why `frost` exists: real backdrop blur is impossible in an icon file, but in this style the only
 thing behind the plate is the icon's own back shape. Blurring a clipped copy of `back` inside the
@@ -147,8 +147,9 @@ at ≥ 48 px** and never as the main mark (the one exception to "a drawn symbol,
 font** (1 px strokes, 1 px gaps, M/W 5 wide) at 48. Generic fallbacks (`text-x-generic`, `x-office-*`,
 `package-x-generic` …) carry no label. Lint: every label character must exist in both letter sets.
 
-- **Core apps (app family)** — only generic GNOME/Ubuntu apps; no brand logos (brand apps inherit; the owner's
-  official Chrome lives in the local overlay). Anatomy: **back** = colour squircle (12,12 → 116,116, r28);
+- **Apps** — draw the app’s distinctive silhouette and a white detail that identify it even when
+  Wallust maps several apps to similar colours. Use a shared plate for related tools such as the
+  seven LibreOffice apps, with a different mark for each. Anatomy: **back** = colour squircle (12,12 → 116,116, r28);
   **plate** = the app's own *object* in frosted glass, inside the back — never a generic square or disc unless the
   object is round (dial, globe, face, lifebuoy, ring chart); **glyph** = one white detail on the plate.
   **Exception — Files (`org.gnome.Nautilus`):** owner-requested (2026-09-19) — it uses the *folder* family (no
@@ -158,7 +159,7 @@ font** (1 px strokes, 1 px gaps, M/W 5 wide) at 48. Generic fallbacks (`text-x-g
   A plate is **one outline** (overlapping sub-paths make the rim draw seams). The white detail may also stand
   *behind* the plate's front edge (Files' sheet), clipped so only the part above the object shows. Strokes 8 main / 6 secondary.
   Not macOS: no 3D, no realism, no inset-screen-with-bezel, no iOS switch — flat colour, one glass object, one symbol.
-  Colours (≤ 4 each): blue Clocks/Disk Usage/Software/Security Center (Files is folder-family blue) · green
+  Examples from the original palette include blue Clocks/Disk Usage/Software/Security Center (Files is folder-family blue) · green
   Settings/Tweaks/Updater/Firmware (system) · graphite Terminal/Disks/Logs/Htop · violet Ghostty/Fonts/Extensions ·
   orange Calculator/Sysprof/App Center · pink Image Viewer/Characters
   (messaging, emoji) · red Document Viewer/Help/Screenshot · yellow Text Editor/Passwords · teal Resources/btop++/

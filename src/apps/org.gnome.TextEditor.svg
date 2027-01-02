@@ -18,8 +18,11 @@
     <path id="plate-shape" d="M44 22 H76 L92 38 V98 a8 8 0 0 1 -8 8 H44 a8 8 0 0 1 -8 -8 V30 a8 8 0 0 1 8 -8 Z"/>
     <!-- size hints -->
     <path id="plate-shape-16" d="M32 24H80L96 40V104H32Z"/>
-    <g id="glyph-16" transform="scale(8)"><path d="M5 6h2v1H5z M5 8h2v1H5z M8 5h3v1h-1v4h1v1H8v-1h1V6H8z" fill="#FFFFFF"/></g>
-    <clipPath id="plate-clip"><use xlink:href="#plate-shape"/></clipPath>
+    <g id="glyph-16" transform="scale(8)"><path d="M5 6h2v1H5z M5 9h2v1H5z M8 5h3v1h-1v4h1v1H8v-1h1V6H8z" fill="#FFFFFF"/></g>
+    <g id="glyph-22" transform="scale(5.81818)"><path d="M7 7h5v1h-5z M7 10h3v1h-3z M7 13h3v1h-3z M11 9h4v1h-1v4h1v1h-4v-1h1v-4h-1z" fill="#FFFFFF"/></g>
+    <g id="glyph-24" transform="scale(5.33333)"><path d="M8 8h5v1h-5z M8 11h3v1h-3z M8 14h3v1h-3z M12 10h4v1h-1v4h1v1h-4v-1h1v-4h-1z" fill="#FFFFFF"/></g>
+    <path id="plate-shape-22" d="M34.909 23.273H75.636L93.091 40.727V98.909Q93.091 104.727 87.273 104.727H40.727Q34.909 104.727 34.909 98.909Z"/>
+    <mask id="plate-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><use xlink:href="#plate-shape" fill="#FFFFFF"/></mask>
     <filter id="blur-shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
     <filter id="blur-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
     <filter id="blur-frost" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
@@ -28,9 +31,9 @@
   <ellipse id="shadow" cx="64" cy="113" rx="42" ry="4" fill="#000000" opacity=".12" filter="url(#blur-shadow)"/>
   <use id="glow" xlink:href="#back-shape" transform="translate(0 4)" opacity=".23" filter="url(#blur-glow)"/>
   <use id="back" xlink:href="#back-shape"/>
-  <g id="frost" clip-path="url(#plate-clip)"><use xlink:href="#back-shape" filter="url(#blur-frost)"/></g>
+  <g id="frost" mask="url(#plate-mask)"><rect width="128" height="128" fill="none"/><use xlink:href="#back-shape" filter="url(#blur-frost)"/></g>
   <use id="plate" xlink:href="#plate-shape" fill="url(#plate-fill)"/>
-  <g id="rim" clip-path="url(#plate-clip)">
+  <g id="rim" mask="url(#plate-mask)">
     <use xlink:href="#plate-shape" fill="none" stroke="url(#rim-stroke)" stroke-width="3"/>
   </g>
   <g id="glyph">

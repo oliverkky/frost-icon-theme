@@ -5,7 +5,8 @@ import { join, relative } from "node:path";
 import { CONTEXTS, DIST, NAME_RE, ROOT, SCALES, SIZES, SRC, SYMBOLIC_22_DIR, SYMBOLIC_DIR, THEME, THEME_DIR, aliases, dirName, sources, symbolicSources, walk } from "./lib";
 import { lint } from "./lint";
 
-const BUDGET_MB = 40; // ADR-001 (v0.1: 25 MB) → ADR-006: 134 file types, mostly 256@2x art
+// 40 MiB for the original 188 full-colour masters plus 16 MiB for the 79 new apps.
+const BUDGET_MB = 56;
 const errors: string[] = [];
 const fail = (m: string) => errors.push(m);
 

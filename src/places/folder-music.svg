@@ -27,10 +27,10 @@
     <path id="back-shape-48" d="M10.667 26.667 a10.667 10.667 0 0 1 10.667 -10.667 H44 C52 16 52 26.667 60 26.667 H105.333 a12 12 0 0 1 12 12 V100 a12 12 0 0 1 -12 12 H22.667 a12 12 0 0 1 -12 -12 Z"/>
     <path id="plate-shape-48" d="M10.667 54.667 a12 12 0 0 1 12 -12 H105.333 a12 12 0 0 1 12 12 V100 a12 12 0 0 1 -12 12 H22.667 a12 12 0 0 1 -12 -12 Z"/>
     <!-- glyph hints: drawn on the target pixel grid (units = pixels at that size) -->
-    <g id="glyph-16" transform="scale(8.0000)"><rect x="6" y="6" width="6" height="2" fill="#FFFFFF"/><rect x="6" y="8" width="1" height="3" fill="#FFFFFF"/><rect x="11" y="8" width="1" height="2" fill="#FFFFFF"/><rect x="4" y="11" width="3" height="2" fill="#FFFFFF"/><rect x="9" y="10" width="3" height="2" fill="#FFFFFF"/></g>
-    <g id="glyph-22" transform="scale(5.8182) translate(0 -1)"><rect x="8" y="11" width="7" height="2" fill="#FFFFFF"/><rect x="8" y="13" width="2" height="4" fill="#FFFFFF"/><rect x="13" y="13" width="2" height="3" fill="#FFFFFF"/><rect x="6" y="16" width="4" height="2" fill="#FFFFFF"/><rect x="11" y="15" width="4" height="2" fill="#FFFFFF"/></g>
-    <g id="glyph-24" transform="scale(5.3333) translate(0 -1)"><rect x="9" y="12" width="7" height="2" fill="#FFFFFF"/><rect x="9" y="14" width="2" height="4" fill="#FFFFFF"/><rect x="14" y="14" width="2" height="3" fill="#FFFFFF"/><rect x="7" y="17" width="4" height="2" fill="#FFFFFF"/><rect x="12" y="16" width="4" height="2" fill="#FFFFFF"/></g>
-    <clipPath id="plate-clip"><use xlink:href="#plate-shape"/></clipPath>
+    <g id="glyph-16" transform="scale(8.000000)"><path d="M6 7 L12 6 V10 Q12 12 10 12 Q9 12 9 11 Q9 10 11 10 V8 L7 8.7 V11 Q7 13 5 13 Q4 13 4 12 Q4 11 6 11 Z" fill="#FFFFFF"/></g>
+    <g id="glyph-22" transform="scale(5.818182)"><path d="M8 11 L16 10 V14 Q16 16 13.5 16 C11.5 16 11.5 13.5 14 13.5 V12 L10 12.5 V15 Q10 17 7.5 17 C5.5 17 5.5 14.5 8 14.5 Z" fill="#FFFFFF"/></g>
+    <g id="glyph-24" transform="scale(5.333333)"><path d="M9 11 L17 10 V15 Q17 17.5 14.5 17.5 C12.5 17.5 12.5 14.5 15 14.5 V12 L11 12.5 V16 Q11 18.5 8.5 18.5 C6.5 18.5 6.5 15.5 9 15.5 Z" fill="#FFFFFF"/></g>
+    <mask id="plate-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><use xlink:href="#plate-shape" fill="#FFFFFF"/></mask>
     <filter id="blur-shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
     <filter id="blur-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
     <filter id="blur-frost" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
@@ -39,18 +39,16 @@
   <ellipse id="shadow" cx="64" cy="114" rx="44" ry="4" fill="#000000" opacity=".12" filter="url(#blur-shadow)"/>
   <use id="glow" xlink:href="#back-shape" transform="translate(0 4)" opacity=".23" filter="url(#blur-glow)"/>
   <use id="back" xlink:href="#back-shape"/>
-  <g id="frost" clip-path="url(#plate-clip)"><use xlink:href="#back-shape" filter="url(#blur-frost)"/></g>
+  <g id="frost" mask="url(#plate-mask)"><rect width="128" height="128" fill="none"/><use xlink:href="#back-shape" filter="url(#blur-frost)"/></g>
   <use id="plate" xlink:href="#plate-shape" fill="url(#plate-fill)"/>
-  <g id="rim" clip-path="url(#plate-clip)">
+  <g id="rim" mask="url(#plate-mask)">
     <use xlink:href="#plate-shape" fill="none" stroke="url(#rim-stroke)" stroke-width="3"/>
   </g>
   <g id="glyph" transform="translate(64 78) scale(1.12) translate(-64 -84)">
-    <g fill="#FFFFFF">
-      <ellipse cx="52" cy="97" rx="7" ry="5.5" transform="rotate(-20 52 97)"/>
-      <ellipse cx="78" cy="93" rx="7" ry="5.5" transform="rotate(-20 78 93)"/>
-      <rect x="54" y="71" width="6" height="26"/>
-      <rect x="80" y="66" width="6" height="27"/>
-      <path d="M54 71 L86 65 V72.5 L54 78.5 Z"/>
-    </g>
+    <!-- Each stem runs tangent to the outside of its notehead. -->
+    <path d="M52 70 L84 65 V90
+             C84 94.5 79.5 98 75 98 C72 98 70 96.2 70 93.5 C70 89.4 74 86 78 86
+             V73.5 L58 76.625 V95
+             C58 99.5 53.5 103 49 103 C46 103 44 101.2 44 98.5 C44 94.4 48 91 52 91 Z" fill="#FFFFFF"/>
   </g>
 </svg>

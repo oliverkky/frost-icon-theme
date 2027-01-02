@@ -93,3 +93,39 @@ test("Wallust gradients follow the shell accent and keep white glyphs readable",
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("app colours can stay original while the palette still applies to folders and files", async () => {
+  const { readFileSync, mkdtempSync, writeFileSync, rmSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const { resolve } = await import("./colors");
+  const { sources } = await import("./lib");
+  const dir = mkdtempSync(join(tmpdir(), "frost-apps-"));
+  try {
+    expect(validate({ appColors: "invalid" })[0]).toContain("appColors");
+    const file = join(dir, "palette.json");
+    const config = { palette: Object.fromEntries(palette().map(t => [t.name, "#353780"])) };
+    writeFileSync(file, JSON.stringify(config));
+    const themed = resolve(file);
+    const original = resolve(file, "default");
+    // A built theme saves the resolved config. Reloading it must preserve the option.
+    writeFileSync(file, JSON.stringify(original.config));
+    const saved = resolve(file);
+    const forced = resolve(file, "theme");
+    for (const src of sources()) {
+      const svg = readFileSync(src.file, "utf8");
+      const recoloured = themed.recolor(src, svg);
+      const expected = src.context === "apps" ? svg : recoloured;
+      expect(recoloured !== svg, src.name).toBe(true);
+      expect(original.recolor(src, svg) === expected, src.name).toBe(true);
+      expect(saved.recolor(src, svg) === expected, src.name).toBe(true);
+      expect(forced.recolor(src, svg) === recoloured, src.name).toBe(true);
+    }
+    const app = sources(["firefox"])[0];
+    const svg = readFileSync(app.file, "utf8");
+    writeFileSync(file, JSON.stringify({ ...original.config, icons: { firefox: "teal" } }));
+    expect(resolve(file).recolor(app, svg)).toContain(derivePair("teal").deep);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

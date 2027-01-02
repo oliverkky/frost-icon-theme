@@ -32,3 +32,26 @@ test("blank templates stay blank at small sizes", () => {
     }
   }
 });
+
+test("music stems curve into both noteheads without a projecting corner (issue #2)", () => {
+  // At 8× the old square stem ends made the outside edge jump by about ten pixels.
+  for (const [name, split, leftY, rightY] of [
+    ["folder-music", 64, 90, 85],
+    ["audio-mpeg", 57, 60, 55],
+  ] as const) {
+    const icon = sources().find(s => s.name === name)!;
+    const glyph = derive(icon, 128).split('<g id="glyph"')[1].split('<g id="label"')[0].split("</svg>")[0];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><g id="glyph"${glyph}</svg>`;
+    const { pixels, width } = new Resvg(svg, { fitTo: { mode: "width", value: 1024 } }).render();
+    for (const [limit, center] of [[split, leftY], [split + 30, rightY]]) {
+      let previous = 0;
+      for (let y = (center - 3) * 8; y < (center + 3) * 8; y++) {
+        let x = limit * 8;
+        while (x > 0 && pixels[4 * (y * width + x) + 3] < 128) x--;
+        expect(x, name).toBeGreaterThan((limit - 20) * 8);
+        if (previous) expect(Math.abs(x - previous), name).toBeLessThanOrEqual(2);
+        previous = x;
+      }
+    }
+  }
+});

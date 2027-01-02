@@ -82,13 +82,13 @@ VEC = {
     "Z": (10, "M2 2 H8 L2 14 H8"), "1": (7, "M2 4.5 L4.5 2 V14"), "2": (10, "M2.2 5 A3 3 0 0 1 8 5 C8 8 2 10.5 2 14 H8"),
     "3": (10, "M2 2 H8 L4.5 7 C10 6.5 9.5 14 5 14 Q3 14 1.8 12.6"), "4": (10, "M6.5 14 V2 L1.5 10.5 H8.5"), "7": (10, "M2 2 H8 L4 14"),
 }
-# 3 × 5 pixel caps for 48 px (M and W are 5 wide, N 4 wide).
+# 3 × 5 pixel caps for 48 px (M and W are 5 wide, G/K/N/Q/R 4 wide).
 PIX = {
     "A": ".#.|#.#|###|#.#|#.#", "B": "##.|#.#|##.|#.#|##.", "C": ".##|#..|#..|#..|.##", "D": "##.|#.#|#.#|#.#|##.",
-    "E": "###|#..|##.|#..|###", "F": "###|#..|##.|#..|#..", "G": ".##|#..|#.#|#.#|.##", "H": "#.#|#.#|###|#.#|#.#",
-    "I": "###|.#.|.#.|.#.|###", "J": "..#|..#|..#|#.#|.#.", "K": "#.#|##.|#..|##.|#.#", "L": "#..|#..|#..|#..|###",
+    "E": "###|#..|##.|#..|###", "F": "###|#..|##.|#..|#..", "G": ".###|#...|#.##|#..#|.###", "H": "#.#|#.#|###|#.#|#.#",
+    "I": "###|.#.|.#.|.#.|###", "J": "..#|..#|..#|#.#|.#.", "K": "#..#|#.#.|##..|#.#.|#..#", "L": "#..|#..|#..|#..|###",
     "M": "#...#|##.##|#.#.#|#...#|#...#", "N": "#..#|##.#|#.##|#..#|#..#", "O": ".#.|#.#|#.#|#.#|.#.",
-    "P": "##.|#.#|##.|#..|#..", "Q": ".#.|#.#|#.#|#.#|.##", "R": "##.|#.#|##.|#.#|#.#", "S": ".##|#..|.#.|..#|##.",
+    "P": "##.|#.#|##.|#..|#..", "Q": ".##.|#..#|#..#|#.#.|.###", "R": "###.|#..#|###.|#.#.|#..#", "S": ".##|#..|.#.|..#|##.",
     "T": "###|.#.|.#.|.#.|.#.", "U": "#.#|#.#|#.#|#.#|###", "V": "#.#|#.#|#.#|#.#|.#.", "W": "#...#|#...#|#.#.#|##.##|#...#",
     "X": "#.#|#.#|.#.|#.#|#.#", "Y": "#.#|#.#|.#.|.#.|.#.", "Z": "###|..#|.#.|#..|###",
     "1": ".#.|##.|.#.|.#.|###", "2": ".#.|#.#|..#|.#.|###", "3": "##.|..#|.#.|..#|##.", "4": "#.#|#.#|###|..#|..#",
@@ -176,7 +176,7 @@ cat("json", "yellow", "curly braces around a dot: structured data",
 cat("certificate", "yellow", "rosette with two ribbon tails",
     ['<path d="M-10 2 L-17 19 L-10 17 L-6 22 L-1 6 Z M10 2 L17 19 L10 17 L6 22 L1 6 Z" fill="#FFFFFF"/>',
      c(0, -6, 14), f'<circle cx="0" cy="-6" r="7" fill="none" stroke="TOKDEEP" stroke-opacity=".55" stroke-width="3"/>'],
-    px((7, 5, 2, 1), (6, 6, 4, 3), (7, 9, 2, 1), (6, 10, 1, 2), (9, 10, 1, 2), (5, 12, 2, 1), (9, 12, 2, 1)),
+    px((7, 5, 2, 1), (6, 6, 4, 3), (7, 9, 2, 1), (6, 10, 1, 2), (9, 10, 1, 2), (5, 12, 2, 1), (9, 12, 2, 1)) + r(7, 7, 2, 1, DEEP()),
     px((9, 5, 4, 1), (8, 6, 6, 1), (7, 7, 8, 4), (8, 11, 6, 1), (9, 12, 4, 1)) + r(10, 8, 2, 2, DEEP()) +
     px((8, 13, 2, 3), (12, 13, 2, 3), (7, 15, 2, 2), (13, 15, 2, 2)))
 cat("key", "yellow", "key: ring, shaft and two teeth",
@@ -184,7 +184,7 @@ cat("key", "yellow", "key: ring, shaft and two teeth",
     px((5, 7, 2, 1), (4, 8, 1, 2), (7, 8, 1, 2), (5, 10, 2, 1), (8, 8, 4, 1), (9, 9, 1, 2), (11, 9, 1, 2)),
     px((6, 8, 4, 2), (5, 9, 2, 4), (9, 9, 2, 4), (6, 12, 4, 2), (11, 10, 6, 2), (12, 12, 2, 2), (15, 12, 2, 3)))
 cat("lock", "graphite", "padlock: a dependency lock file",
-    [st("M-9 -4 V-9 A9 9 0 0 1 9 -9 V-4"), r(-16, -5, 32, 24, F, 5), c(0, 5, 3.6, DEEP()), r(-1.5, 6, 3, 6, DEEP())],
+    [st("M-9 -4 V-9 A9 9 0 0 1 9 -9 V-4"), r(-16, -5, 32, 24, F, 5), p("M-1.5 8.27 A3.6 3.6 0 1 1 1.5 8.27 V12 H-1.5 Z", DEEP())],
     px((6, 5, 4, 1), (5, 6, 1, 2), (10, 6, 1, 2), (4, 8, 8, 5)) + r(7, 9, 2, 2, DEEP()),
     px((8, 4, 6, 2), (7, 5, 2, 5), (13, 5, 2, 5), (5, 10, 12, 8)) + r(10, 12, 2, 3, DEEP()))
 cat("presentation", "orange", "rising bar chart",
@@ -192,9 +192,9 @@ cat("presentation", "orange", "rising bar chart",
     px((4, 9, 2, 3), (7, 7, 2, 5), a=W78) + r(10, 5, 2, 7),
     px((5, 12, 3, 4), (9, 9, 3, 7), a=W78) + r(13, 6, 3, 10))
 cat("archive", "orange", "zipper with pull tab",
-    [r(-8, -21, 8, 5, F, 1.5), r(0, -16, 8, 5, F, 1.5), r(-8, -11, 8, 5, F, 1.5), r(0, -6, 8, 5, F, 1.5), r(-11, 3, 22, 17, F, 4), r(-4, 9, 8, 6, DEEP(".6"), 1.5)],
+    [r(-8, -21, 9, 6, F, 1), r(-1, -16, 9, 6, F, 1), r(-8, -11, 9, 6, F, 1), r(-1, -6, 9, 6, F, 1), r(-11, 3, 22, 17, F, 4), r(-4, 9, 8, 6, DEEP(".6"), 1.5)],
     px((7, 5, 1, 1), (8, 6, 1, 1), (7, 7, 1, 1), (8, 8, 1, 1), (6, 9, 4, 3)) + r(7, 10, 2, 1, DEEP(".6")),
-    px((9, 5, 2, 2), (11, 7, 2, 2), (9, 9, 2, 2), (8, 11, 6, 5)) + r(10, 13, 2, 2, DEEP(".6")))
+    px((9, 5, 2, 2), (11, 6, 2, 2), (9, 8, 2, 2), (11, 9, 2, 2), (8, 12, 6, 5)) + r(10, 14, 2, 2, DEEP(".6")))
 cat("package", "orange", "box with a down arrow: an installer",
     [st("M0 -21 V-5") + st("M-8 -12 L0 -4 L8 -12"), r(-18, 4, 36, 15, F, 4), r(5, 10, 8, 4, DEEP(), 2)],
     px((7, 4, 2, 3), (5, 7, 6, 1), (6, 8, 4, 1), (7, 9, 2, 1), (4, 11, 8, 2)),
@@ -212,7 +212,7 @@ cat("video", "red", "play triangle",
     px((6, 5, 1, 7), (7, 6, 1, 5), (8, 7, 1, 3), (9, 8, 1, 1)),
     px((8, 6, 1, 10), (9, 7, 2, 8), (11, 8, 1, 6), (12, 9, 2, 4), (14, 10, 1, 2)))
 cat("calendar", "red", "calendar: rings, header and day dots",
-    [st("M-8 -20 V-12") + st("M8 -20 V-12"), r(-18, -14, 36, 32, W78, 5), r(-18, -14, 36, 10, F, 5), r(-18, -8, 36, 4, F),
+    [st("M-8 -20 V-12") + st("M8 -20 V-12"), r(-18, -14, 36, 32, W78, 5), p("M-18 -4 V-9 Q-18 -14 -13 -14 H13 Q18 -14 18 -9 V-4 Z"),
      r(-11, 2, 5, 5, DEEP(), 1), r(-2.5, 2, 5, 5, DEEP(), 1), r(6, 2, 5, 5, DEEP(), 1), r(-11, 10, 5, 5, DEEP(), 1), r(-2.5, 10, 5, 5, DEEP(), 1)],
     px((6, 4, 1, 2), (9, 4, 1, 2), (4, 6, 8, 2)) + r(4, 8, 8, 5, W78) + px((5, 9, 1, 1), (7, 9, 1, 1), (9, 9, 1, 1), (5, 11, 1, 1), (7, 11, 1, 1), a=DEEP()),
     px((8, 4, 2, 3), (13, 4, 2, 3), (5, 6, 12, 3)) + r(5, 9, 12, 9, W78) + px((7, 11, 2, 2), (10, 11, 2, 2), (13, 11, 2, 2), (7, 14, 2, 2), (10, 14, 2, 2), a=DEEP()))
@@ -227,13 +227,15 @@ cat("image", "pink", "mountains under a sun",
 cat("mail", "pink", "envelope",
     [r(-19, -13, 38, 28, F, 5), st("M-14 -7 L0 4 L14 -7", 4, .55, "TOKDEEP")],
     r(4, 6, 8, 6) + px((5, 7, 1, 1), (6, 8, 1, 1), (7, 9, 2, 1), (9, 8, 1, 1), (10, 7, 1, 1), a=DEEP()),
-    r(5, 7, 12, 10) + px((6, 8, 1, 1), (7, 9, 1, 1), (8, 10, 1, 1), (9, 11, 1, 1), (10, 12, 2, 1), (12, 11, 1, 1), (13, 10, 1, 1), (14, 9, 1, 1), (15, 8, 1, 1), a=DEEP()))
+    r(5, 6, 12, 10) + px((6, 7, 1, 1), (7, 8, 1, 1), (8, 9, 1, 1), (9, 10, 1, 1), (10, 11, 2, 1), (12, 10, 1, 1), (13, 9, 1, 1), (14, 8, 1, 1), (15, 7, 1, 1), a=DEEP()))
 cat("ebook", "pink", "open book",
     [p("M-2 -12 C-7 -16 -14 -16 -20 -13 V15 C-14 12 -7 12 -2 16 Z"), p("M2 -12 C7 -16 14 -16 20 -13 V15 C14 12 7 12 2 16 Z", W78)],
     px((4, 6, 1, 6), (5, 6, 1, 6), (6, 7, 1, 6)) + px((11, 6, 1, 6), (10, 6, 1, 6), (9, 7, 1, 6), a=W78),
     px((5, 6, 2, 9), (7, 7, 2, 9), (9, 8, 1, 9)) + px((15, 6, 2, 9), (13, 7, 2, 9), (12, 8, 1, 9), a=W78))
 cat("audio", "violet", "two beamed notes",
-    ['<g fill="#FFFFFF" transform="scale(.95) translate(-66 -91)"><ellipse cx="52" cy="104" rx="7" ry="5.5" transform="rotate(-20 52 104)"/><ellipse cx="78" cy="100" rx="7" ry="5.5" transform="rotate(-20 78 100)"/><rect x="54" y="78" width="6" height="26"/><rect x="80" y="73" width="6" height="27"/><path d="M54 78 L86 72 V79.5 L54 85.5 Z"/></g>'],
+    # Single outline shared with folder-music. The sides meet both heads tangentially.
+    [p("M-12 -14 L20 -19 V6 C20 10.5 15.5 14 11 14 C8 14 6 12.2 6 9.5 C6 5.4 10 2 14 2 "
+       "V-10.5 L-6 -7.375 V11 C-6 15.5 -10.5 19 -15 19 C-18 19 -20 17.2 -20 14.5 C-20 10.4 -16 7 -12 7 Z")],
     px((6, 5, 6, 2), (6, 7, 1, 4), (11, 7, 1, 3), (4, 10, 3, 2), (9, 9, 3, 2)),
     px((8, 7, 5, 2), (13, 6, 4, 2), (8, 9, 2, 5), (15, 8, 2, 5), (5, 13, 5, 3), (12, 12, 5, 3)))
 cat("font", "violet", "open A: two legs and a crossbar (a symbol for type)",
@@ -257,9 +259,10 @@ cat("source", "teal", "angle brackets and slash: source code",
     px((11, 6, 1, 4), (10, 10, 2, 2), (10, 12, 1, 4)))
 cat("database", "teal", "database cylinder",
     ['<path d="M-17 -12 V12 A17 6.5 0 0 0 17 12 V-12 Z" fill="#FFFFFF" fill-opacity=".78"/>', '<ellipse cx="0" cy="-12" rx="17" ry="6.5" fill="#FFFFFF"/>',
-     '<path d="M-17 0 A17 6.5 0 0 0 17 0" fill="none" stroke="TOKDEEP" stroke-opacity=".45" stroke-width="3"/>'],
+     # A filled band ends flush with the cylinder. Stroking the arc overshoots both sides.
+     p("M-17 -1.5 A17 6.5 0 0 0 17 -1.5 V1.5 A17 6.5 0 0 1 -17 1.5 Z", DEEP(".45"))],
     px((5, 5, 6, 1), (4, 6, 8, 2)) + px((4, 8, 8, 4), (5, 12, 6, 1), a=W78) + r(4, 9, 8, 1, DEEP(".6")),
-    px((7, 5, 8, 1), (5, 6, 12, 2), (7, 8, 8, 1)) + px((5, 9, 12, 7), (7, 16, 8, 1), a=W78) + r(5, 12, 12, 1, DEEP(".6")))
+    px((7, 5, 8, 1), (5, 6, 12, 3)) + px((5, 9, 12, 7), (7, 16, 8, 1), a=W78) + r(5, 12, 12, 1, DEEP(".6")))
 cat("container", "teal", "stacked crates: a container recipe",
     [r(-21, 2, 12, 12, F, 2.5), r(-6, 2, 12, 12, F, 2.5), r(9, 2, 12, 12, F, 2.5), r(-13.5, -14, 12, 12, W78, 2.5), r(1.5, -14, 12, 12, W78, 2.5)],
     px((4, 9, 2, 2), (7, 9, 2, 2), (10, 9, 2, 2)) + px((5, 6, 2, 2), (8, 6, 2, 2), a=W78),
@@ -473,7 +476,7 @@ def svg(name, category, label, *, template=False):
     <path id="plate-shape" d="{page(*PLATE)}"/>
     <!-- pixel-grid hints: derive() swaps these in at 16/22/24/32/48 px (units = target pixels × 128/size) -->
 {chr(10).join(hints)}
-    <clipPath id="plate-clip"><use xlink:href="#plate-shape"/></clipPath>
+    <mask id="plate-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><use xlink:href="#plate-shape" fill="#FFFFFF"/></mask>
     <mask id="outside-plate"><rect width="128" height="128" fill="#FFFFFF"/><use xlink:href="#plate-shape" fill="#000000"/></mask>{lift}
     <filter id="blur-shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
     <filter id="blur-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
@@ -483,14 +486,14 @@ def svg(name, category, label, *, template=False):
   <ellipse id="shadow" cx="66" cy="117" rx="42" ry="4" fill="#000000" opacity=".16" filter="url(#blur-shadow)"/>
   <use id="glow" xlink:href="#back-shape" fill="{deep}" transform="translate(0 4)" opacity=".35" filter="url(#blur-glow)"/>
   <use id="back" xlink:href="#back-shape" fill="url(#deep-fill)" mask="url(#outside-plate)"/>
-  <g id="frost" clip-path="url(#plate-clip)"><use xlink:href="#back-shape" fill="{deep}" filter="url(#blur-frost)"/></g>
+  <g id="frost" mask="url(#plate-mask)"><rect width="128" height="128" fill="none"/><use xlink:href="#back-shape" fill="{deep}" filter="url(#blur-frost)"/></g>
   <use id="plate" xlink:href="#plate-shape" fill="url(#glass-fill)"/>
   <g id="depth">
     <use xlink:href="#plate-shape" fill="url(#depth-fill)"/>
     <use xlink:href="#plate-shape" fill="url(#sheen-fill)"/>
-    <path d="M78 9 V22 Q78 30 86 30 H99 Z" fill="#FFFFFF" fill-opacity=".4" clip-path="url(#plate-clip)"/>
+    <path d="M78 9 V22 Q78 30 86 30 H99 Z" fill="#FFFFFF" fill-opacity=".4" mask="url(#plate-mask)"/>
   </g>
-  <g id="rim" clip-path="url(#plate-clip)"><use xlink:href="#plate-shape" fill="none" stroke="url(#rim-stroke)" stroke-width="3"/></g>
+  <g id="rim" mask="url(#plate-mask)"><use xlink:href="#plate-shape" fill="none" stroke="url(#rim-stroke)" stroke-width="3"/></g>
   {mark}{lab}
 </svg>
 '''

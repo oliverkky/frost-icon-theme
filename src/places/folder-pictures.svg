@@ -27,10 +27,10 @@
     <path id="back-shape-48" d="M10.667 26.667 a10.667 10.667 0 0 1 10.667 -10.667 H44 C52 16 52 26.667 60 26.667 H105.333 a12 12 0 0 1 12 12 V100 a12 12 0 0 1 -12 12 H22.667 a12 12 0 0 1 -12 -12 Z"/>
     <path id="plate-shape-48" d="M10.667 54.667 a12 12 0 0 1 12 -12 H105.333 a12 12 0 0 1 12 12 V100 a12 12 0 0 1 -12 12 H22.667 a12 12 0 0 1 -12 -12 Z"/>
     <!-- glyph hints: drawn on the target pixel grid (units = pixels at that size) -->
-    <g id="glyph-16" transform="scale(8.0000)"><rect x="10" y="6" width="2" height="2" fill="#FFFFFF" fill-opacity=".78"/><path d="M4 13 L7.5 8.5 L11 13 Z" fill="#FFFFFF"/><path d="M9 13 L10.5 11 L12 13 Z" fill="#FFFFFF"/></g>
-    <g id="glyph-22" transform="scale(5.8182) translate(0 -1)"><rect x="13" y="11" width="2" height="2" rx="0.6" fill="#FFFFFF"/><path d="M6.5 18 L10 13 L13.5 18 Z" fill="#FFFFFF"/><path d="M12 18 L14.5 15 L17 18 Z" fill="#FFFFFF"/></g>
-    <g id="glyph-24" transform="scale(5.3333) translate(0 -1)"><rect x="14" y="12" width="2" height="2" rx="0.6" fill="#FFFFFF"/><path d="M7 20 L10.5 14.5 L14 20 Z" fill="#FFFFFF"/><path d="M12.5 20 L15 16.5 L17.5 20 Z" fill="#FFFFFF"/></g>
-    <clipPath id="plate-clip"><use xlink:href="#plate-shape"/></clipPath>
+    <g id="glyph-16" transform="scale(8.000000)"><circle cx="10.5" cy="6.5" r="1.2" fill="#FFFFFF" fill-opacity=".78"/><path d="M4 12 L7 7.5 L9.5 11 L10.5 9.5 L12 12 Z" fill="#FFFFFF"/></g>
+    <g id="glyph-22" transform="scale(5.818182)"><circle cx="13.5" cy="11" r="1.4" fill="#FFFFFF" fill-opacity=".78"/><path d="M6 17 L9.5 12 L12.5 16 L14 14 L16 17 Z" fill="#FFFFFF"/></g>
+    <g id="glyph-24" transform="scale(5.333333)"><circle cx="14.5" cy="11.5" r="1.5" fill="#FFFFFF" fill-opacity=".78"/><path d="M7 18.5 L10.5 13 L13.5 17 L15 15 L17 18.5 Z" fill="#FFFFFF"/></g>
+    <mask id="plate-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><use xlink:href="#plate-shape" fill="#FFFFFF"/></mask>
     <filter id="blur-shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
     <filter id="blur-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
     <filter id="blur-frost" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
@@ -39,13 +39,13 @@
   <ellipse id="shadow" cx="64" cy="114" rx="44" ry="4" fill="#000000" opacity=".12" filter="url(#blur-shadow)"/>
   <use id="glow" xlink:href="#back-shape" transform="translate(0 4)" opacity=".23" filter="url(#blur-glow)"/>
   <use id="back" xlink:href="#back-shape"/>
-  <g id="frost" clip-path="url(#plate-clip)"><use xlink:href="#back-shape" filter="url(#blur-frost)"/></g>
+  <g id="frost" mask="url(#plate-mask)"><rect width="128" height="128" fill="none"/><use xlink:href="#back-shape" filter="url(#blur-frost)"/></g>
   <use id="plate" xlink:href="#plate-shape" fill="url(#plate-fill)"/>
-  <g id="rim" clip-path="url(#plate-clip)">
+  <g id="rim" mask="url(#plate-mask)">
     <use xlink:href="#plate-shape" fill="none" stroke="url(#rim-stroke)" stroke-width="3"/>
   </g>
   <g id="glyph" transform="translate(64 78) scale(1.12) translate(-64 -84)">
     <circle cx="75" cy="72" r="6" fill="#FFFFFF" fill-opacity=".78"/>
-    <path d="M44 99 L56 79.5 a3.5 3.5 0 0 1 6 0 L70.5 93 L73.5 88.5 a3 3 0 0 1 5 0 L84 97 V99 a4 4 0 0 1 -4 4 H48 a4 4 0 0 1 -4 -4 Z" fill="#FFFFFF"/>
+    <path d="M48 102 Q42 102 45 97 L56 79 Q59 74 62 79 L70 92 L73 87.5 Q76 83 79 87.5 L83 96 Q86 102 80 102 Z" fill="#FFFFFF"/>
   </g>
 </svg>

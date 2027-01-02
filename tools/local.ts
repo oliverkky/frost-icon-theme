@@ -139,7 +139,7 @@ async function stackSvg(slugs: string[]): Promise<string | null> {
     `<g id="glyph-${size}" transform="scale(${(128 / size).toFixed(4)})">${place(marks[0], cx, cy, px, 0)}</g>`;
   const folder = readFileSync(join(ROOT, "src/places/folder.svg"), "utf8");
   return folder.replace('<g id="glyph"/>', `<g id="glyph">${g}</g>`)
-    .replace('    <clipPath id="plate-clip">', small(16, 8, 9.5, 7) + "\n" + small(22, 11, 13.5, 7) + "\n" + small(24, 12, 15, 8) + "\n    <clipPath id=\"plate-clip\">");
+    .replace('  </defs>', small(16, 8, 9.5, 7) + "\n" + small(22, 11, 13.5, 7) + "\n" + small(24, 12, 15, 8) + "\n  </defs>");
 }
 
 /** Render every stack combination in local/stacks.json into target/…/places. */

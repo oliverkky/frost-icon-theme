@@ -1,6 +1,6 @@
 // Contact sheet of the *built* PNGs: rows = icons, column groups = light / dark window surfaces.
 //   bun run preview [--only a,b] [--size 256 | --sizes 16,24] [--scale 2] [--zoom 3] [--templates | --from-src]
-//                   [--colors FILE|PRESET]  (renders sources with a colour config, ADR-007; implies --from-src)
+//                   [--colors FILE|PRESET] [--app-colors theme|default]  (renders sources with a colour config, ADR-007; implies --from-src)
 //                   [--grid | --window] [--wallpaper file.jpg] [--out path.png]
 import { Resvg } from "@resvg/resvg-js";
 import sharp, { type OverlayOptions } from "sharp";

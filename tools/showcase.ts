@@ -1,4 +1,4 @@
-// docs/showcase.png — the whole range in one landscape picture: folders & places, every app, file types, and the
+// docs/showcase.png — the whole range in one landscape picture: folders & places, selected apps, file types, and the
 // top-bar status icons, rendered through the real build path. For store galleries (gnome-look / KDE Store) and posts.
 //   bun tools/showcase.ts [--scale 1.25] [--out docs/showcase.png]
 import { Resvg } from "@resvg/resvg-js";
@@ -42,7 +42,14 @@ function statusPng(name: string, px: number): Buffer {
 }
 
 const byName = new Map(sources().map((s) => [s.name, s]));
-const apps = sources().filter((s) => s.context === "apps").map((s) => s.name);
+const apps = [
+  "org.gnome.Nautilus", "org.gnome.Calendar", "org.gnome.Snapshot", "org.gnome.Weather", "org.gnome.Settings",
+  "org.gnome.Calculator", "org.gnome.Papers", "org.gnome.DiskUtility", "org.gnome.clocks", "firefox", "brave-browser",
+  "thunderbird", "discord", "steam", "com.heroicgameslauncher.hgl", "obsidian", "vlc", "com.obsproject.Studio",
+  "com.mitchellh.ghostty", "kitty", "zed", "nvim", "com.t3tools.T3Code", "nix-snowflake", "btop", "org.inkscape.Inkscape",
+  "gimp", "blender", "ai.storyteller.vectorcraft", "ai.storyteller.soundcraft", "cockos-reaper", "librepods",
+  "libreoffice-writer", "libreoffice-calc", "libreoffice-impress", "libreoffice-draw",
+];
 const pick = (names: string[]) => names.filter((n) => byName.has(n));
 
 const layers: OverlayOptions[] = [];

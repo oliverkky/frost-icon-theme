@@ -32,7 +32,7 @@
     <g id="glyph-22" transform="scale(5.8182)"><path d="M11 9 l5 5 h-1 V17 H12 v-3 h-2 v3 H7 V14 h-1 Z" fill="#FFFFFF"/></g>
     <g id="glyph-24" transform="scale(5.3333)"><path d="M12 10 l5 5 h-1 V19 H13 v-3 h-2 v3 H8 V15 h-1 Z" fill="#FFFFFF"/></g>
     <g id="glyph-32" transform="scale(4.0000)"><path d="M16 13 l6 6 h-1 V25 H17 v-3 h-2 v3 H11 V19 h-1 Z" fill="#FFFFFF"/></g>
-    <clipPath id="plate-clip"><use xlink:href="#plate-shape"/></clipPath>
+    <mask id="plate-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><use xlink:href="#plate-shape" fill="#FFFFFF"/></mask>
     <filter id="blur-shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
     <filter id="blur-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
     <filter id="blur-frost" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
@@ -41,13 +41,13 @@
   <ellipse id="shadow" cx="64" cy="114" rx="44" ry="4" fill="#000000" opacity=".12" filter="url(#blur-shadow)"/>
   <use id="glow" xlink:href="#back-shape" transform="translate(0 4)" opacity=".23" filter="url(#blur-glow)"/>
   <use id="back" xlink:href="#back-shape"/>
-  <g id="frost" clip-path="url(#plate-clip)"><use xlink:href="#back-shape" filter="url(#blur-frost)"/></g>
+  <g id="frost" mask="url(#plate-mask)"><rect width="128" height="128" fill="none"/><use xlink:href="#back-shape" filter="url(#blur-frost)"/></g>
   <use id="plate" xlink:href="#plate-shape" fill="url(#plate-fill)"/>
-  <g id="rim" clip-path="url(#plate-clip)">
+  <g id="rim" mask="url(#plate-mask)">
     <use xlink:href="#plate-shape" fill="none" stroke="url(#rim-stroke)" stroke-width="3"/>
   </g>
   <!-- user-home glyph (owner-specified) — trapezoid roof, box body, door tucked under the roof line -->
   <g id="glyph" transform="translate(64 78) scale(1.12) translate(-64 -84)">
-    <path d="M44 81 L61 65 Q64 62 67 65 L84 81 Q87 85 82 85 H80 V99 Q80 103 76 103 H69 V90 Q69 88 67 88 H61 Q59 88 59 90 V103 H52 Q48 103 48 99 V85 H46 Q41 85 44 81 Z" fill="#FFFFFF"/>
+    <path d="M45 81 L61 66 Q64 63 67 66 L83 81 Q87 85 82 85 H80 V99 Q80 103 76 103 H69 V90 Q69 88 67 88 H61 Q59 88 59 90 V103 H52 Q48 103 48 99 V85 H46 Q41 85 45 81 Z" fill="#FFFFFF"/>
   </g>
 </svg>

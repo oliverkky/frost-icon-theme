@@ -297,7 +297,8 @@
   ],
   "org.gnome.Papers": [
     "okular",
-    "org.kde.okular"
+    "org.kde.okular",
+    "document-print-preview"
   ],
   "org.gnome.Loupe": [
     "gwenview",
@@ -542,5 +543,146 @@
   ],
   "font-otf": [
     "application-x-font-otf"
+  ],
+  "org.gnome.Calendar": [
+    "gnome-calendar",
+    "org.gnome.Evolution-alarm-notify"
+  ],
+  "org.gnome.Snapshot": [
+    "snapshot"
+  ],
+  "org.gnome.FileRoller": [
+    "file-roller"
+  ],
+  "org.gnome.Boxes": [
+    "gnome-boxes"
+  ],
+  "org.gnome.Weather": [
+    "gnome-weather"
+  ],
+  "org.inkscape.Inkscape": [
+    "inkscape"
+  ],
+  "org.wireshark.Wireshark": [
+    "wireshark"
+  ],
+  "com.obsproject.Studio": [
+    "obs",
+    "obs-studio"
+  ],
+  "org.rncbc.qpwgraph": [
+    "qpwgraph"
+  ],
+  "org.prismlauncher.PrismLauncher": [
+    "prismlauncher"
+  ],
+  "org.remmina.Remmina": [
+    "remmina"
+  ],
+  "org.pulseaudio.pavucontrol": [
+    "pavucontrol"
+  ],
+  "org.quickshell": [
+    "quickshell"
+  ],
+  "libreoffice-startcenter": [
+    "libreoffice",
+    "org.libreoffice.LibreOffice"
+  ],
+  "anki": [
+    "net.ankiweb.Anki"
+  ],
+  "firefox": [
+    "org.mozilla.firefox"
+  ],
+  "thunderbird": [
+    "org.mozilla.Thunderbird"
+  ],
+  "blender": [
+    "org.blender.Blender"
+  ],
+  "brave-browser": [
+    "com.brave.Browser"
+  ],
+  "discord": [
+    "com.discordapp.Discord"
+  ],
+  "gimp": [
+    "org.gimp.GIMP"
+  ],
+  "kitty": [
+    "net.kovidgoyal.kitty"
+  ],
+  "multimedia-photo-viewer": [
+    "imv",
+    "imv-dir"
+  ],
+  "gvim": [
+    "vim"
+  ],
+  "nvim": [
+    "neovim"
+  ],
+  "xterm-color_48x48": [
+    "xterm"
+  ],
+  "OrcaSlicer": [
+    "com.orcaslicer.OrcaSlicer"
+  ],
+  "zed": [
+    "dev.zed.Zed"
+  ],
+  "steam": [
+    "com.valvesoftware.Steam"
+  ],
+  "vlc": [
+    "org.videolan.VLC"
+  ],
+  "obsidian": [
+    "md.obsidian.Obsidian"
+  ],
+  "org.gnome.Sysprof": [
+    "sysprof"
+  ],
+  "com.t3tools.T3Code": [
+    "t3code",
+    "t3code-nightly"
+  ],
+  "lm-studio": [
+    "ai.elementlabs.lmstudio"
+  ],
+  "librepods": [
+    "me.kavishdevar.librepods"
+  ],
+  "com.heroicgameslauncher.hgl": [
+    "heroic"
+  ],
+  "transmission-gtk": [
+    "transmission",
+    "com.transmissionbt.Transmission"
+  ],
+  "nix-snowflake": [
+    "nixos-manual"
+  ],
+  "applications-system": [
+    "uuctl"
+  ],
+  "printer": [
+    "system-config-printer"
+  ],
+  "Rack": [
+    "vcv-rack"
+  ],
+  "cockos-reaper": [
+    "reaper"
+  ],
+  "blueman": [
+    "blueman-manager"
+  ],
+  "blueman-device": [
+    "blueman-adapters"
+  ],
+  "virt-viewer": [
+    "remote-viewer"
   ]
 }

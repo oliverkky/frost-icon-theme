@@ -6,11 +6,11 @@ import {
 } from "../colors-core";
 
 type Data = {
-  pageUrl: string; installUrl: string; schemaUrl: string;
+  schemaUrl: string;
   palette: (Token & { usedFor: string })[];
   categories: { name: string; token?: string; sample?: string }[];
   names: string[];
-  icons: Record<string, { token?: string; category?: string; folder: boolean; filetype: boolean }>;
+  icons: Record<string, { token?: string; category?: string; app: boolean; folder: boolean; filetype: boolean }>;
   stage: { folders: string[][]; files: string[][]; apps: string[][] };
   presets: Record<string, ColorConfig>;
 };
@@ -35,7 +35,7 @@ const svgOf = (name: string) => {
 };
 const infoOf = (name: string): IconInfo => {
   const i = data.icons[name];
-  return { name, token: data.palette.find((t) => t.name === i?.token), category: i?.category, folder: !!i?.folder, filetype: !!i?.filetype };
+  return { name, token: data.palette.find((t) => t.name === i?.token), category: i?.category, app: !!i?.app, folder: !!i?.folder, filetype: !!i?.filetype };
 };
 
 // ── state ────────────────────────────────────────────────────────────────────
@@ -53,6 +53,7 @@ if (fromLink) {
 function clean(c: ColorConfig): ColorConfig {
   const out: ColorConfig = { $schema: data.schemaUrl, version: 1 };
   if (c.description) out.description = c.description;
+  if (c.appColors) out.appColors = c.appColors;
   if (c.folders) out.folders = c.folders;
   if (typeof c.filetypes === "string") out.filetypes = c.filetypes;
   else if (c.filetypes && Object.keys(c.filetypes).length) out.filetypes = c.filetypes;
@@ -60,8 +61,8 @@ function clean(c: ColorConfig): ColorConfig {
   if (c.icons && Object.keys(c.icons).length) out.icons = c.icons;
   return out;
 }
-const isEmpty = (c: ColorConfig) => !c.folders && !c.filetypes && !Object.keys(c.palette ?? {}).length && !Object.keys(c.icons ?? {}).length;
-const linkFor = (c: ColorConfig) => { const { $schema: _, ...rest } = clean(c); return `${data.pageUrl}?c=${encodeConfig(rest)}`; };
+const isEmpty = (c: ColorConfig) => c.appColors !== "default" && !c.folders && !c.filetypes && !Object.keys(c.palette ?? {}).length && !Object.keys(c.icons ?? {}).length;
+const linkFor = (c: ColorConfig) => { const { $schema: _, ...rest } = clean(c); return `${location.origin}${location.pathname}?c=${encodeConfig(rest)}`; };
 
 /** Change the config. While a colour picker is being dragged (final = false) only the preview and the output
  *  update, so the picker itself isn't rebuilt under the pointer. */
@@ -102,15 +103,12 @@ function colourRow(opts: { thumb?: string; label: string; sub?: string; value: C
 }
 
 // ── recolouring ──────────────────────────────────────────────────────────────
-const urls = new Map<string, string>();
 async function recoloured(name: string): Promise<string> {
   const svg = await svgOf(name);
   const out = makeRecolor(config, data.palette).apply(infoOf(name), svg);
-  const key = `${name}:${out.length}:${hashish(out)}`;
-  if (!urls.has(key)) urls.set(key, URL.createObjectURL(new Blob([out], { type: "image/svg+xml" })));
-  return urls.get(key)!;
+  // A palette swap may change only a few hex digits. Use the complete SVG as the image URL.
+  return `data:image/svg+xml,${encodeURIComponent(out)}`;
 }
-function hashish(s: string) { let h = 0; for (let i = 0; i < s.length; i += 7) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
 
 // ── rendering ────────────────────────────────────────────────────────────────
 function renderPresets() {
@@ -123,13 +121,21 @@ function renderPresets() {
     const img = b.querySelector("img")!;
     const mk = makeRecolor(c, data.palette);
     svgOf("folder").then((svg) => (img.src = URL.createObjectURL(new Blob([mk.apply(infoOf("folder"), svg)], { type: "image/svg+xml" }))));
-    b.addEventListener("click", () => { config = structuredClone(c); preset = name === "Frost" ? "" : name; render(); });
+    b.addEventListener("click", () => { config = { ...structuredClone(c), appColors: config.appColors }; preset = name === "Frost" ? "" : name; render(); });
     box.append(b);
   }
   $("preset-note").textContent = preset ? (data.presets[preset].description ?? "") : isEmpty(config) ? "Frost's own colours. Change anything below." : "Your own mix.";
 }
 
+const keepApps = $<HTMLInputElement>("keep-app-colors");
+keepApps.addEventListener("change", () => {
+  if (keepApps.checked) config.appColors = "default";
+  else delete config.appColors;
+  render();
+});
+
 function renderControls() {
+  keepApps.checked = config.appColors === "default";
   $("folders").replaceChildren(colourRow({
     thumb: "folder", label: "All folders", value: config.folders, fallback: "#6A93FA",
     onChange: (v, f) => set((c) => { if (v) c.folders = v; else delete c.folders; }, f),
@@ -154,7 +160,7 @@ function renderControls() {
   if (Object.keys(per).length) ($("kinds-wrap") as HTMLDetailsElement).open = true;
 
   $("palette").replaceChildren(...data.palette.map((t) => colourRow({
-    thumb: data.names.find((n) => data.icons[n].token === t.name && !data.icons[n].filetype && !data.icons[n].folder) ?? undefined,
+    thumb: data.names.find((n) => data.icons[n].token === t.name && !data.icons[n].app && !data.icons[n].folder) ?? undefined,
     label: `Frost ${t.name}`, sub: t.usedFor, value: config.palette?.[t.name], fallback: t.deep,
     onChange: (v, f) => set((c) => {
       const p = { ...(c.palette ?? {}) };
@@ -179,8 +185,8 @@ async function renderStage() {
     return dock ? img : el("div", { className: "tile" }, img, el("span", {}, label));
   };
   const extra = Object.keys(config.icons ?? {}).filter((n) => ![...data.stage.folders, ...data.stage.files, ...data.stage.apps].some(([m]) => m === n));
-  const files = [...data.stage.folders, ...data.stage.files, ...extra.filter((n) => !data.icons[n]?.token || data.icons[n].filetype || data.icons[n].folder).map((n) => [n, n])];
-  const apps = [...data.stage.apps, ...extra.filter((n) => !files.some(([m]) => m === n)).map((n) => [n, n])];
+  const files = [...data.stage.folders, ...data.stage.files, ...extra.filter((n) => !data.icons[n].app).map((n) => [n, n])];
+  const apps = [...data.stage.apps, ...extra.filter((n) => data.icons[n].app).map((n) => [n, n])];
   $("stage-files").replaceChildren(...await Promise.all(files.map(([n, l]) => tile(n, l))));
   $("stage-apps").replaceChildren(...await Promise.all(apps.map(([n, l]) => tile(n, l, true))));
 }
@@ -188,11 +194,11 @@ async function renderStage() {
 function renderOutput() {
   const c = clean(config);
   const empty = isEmpty(config);
-  const base = `curl -fsSL ${data.installUrl} | sh`;
-  $("cmd").textContent = empty ? base : `${base} -s -- --colors '${linkFor(config)}'`;
+  $("cmd").textContent = empty ? "bun run build && sh install.sh --from dist"
+    : `sh install.sh --source . --colors '${linkFor(config).replaceAll("'", "%27")}'`;
   $("install-hint").textContent = empty
-    ? "Nothing changed yet, so this installs Frost in its own colours."
-    : "Paste this in a terminal. It explains each step and asks before installing anything; your colours travel inside the link.";
+    ? "Run this from your Frost checkout to install the original colours."
+    : "Run this from your Frost checkout. The link includes your colour choices.";
   $("json").textContent = JSON.stringify(c, null, 2);
   const warnings = makeRecolor(config, data.palette).warnings;
   $("warnings").replaceChildren(...warnings.map((w) => el("li", {}, w)));
@@ -215,7 +221,7 @@ $("copy-link").addEventListener("click", () => copy(linkFor(config), "Copied a l
 $("download").addEventListener("click", () => {
   const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(clean(config), null, 2) + "\n"], { type: "application/json" })), download: "frost.colors.json" });
   a.click();
-  toast("Downloaded frost.colors.json. Install it with: sh install.sh --colors frost.colors.json");
+  toast("Downloaded frost.colors.json. Install it with sh install.sh --source . --colors frost.colors.json");
 });
 $("reset").addEventListener("click", () => { config = {}; preset = ""; render(); toast("Back to Frost's own colours."); });
 $<HTMLInputElement>("import").addEventListener("change", async (e) => {

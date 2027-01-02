@@ -9,6 +9,7 @@ export type ColorConfig = {
   $schema?: string;
   version?: 1;
   description?: string;
+  appColors?: "theme" | "default";
   palette?: Record<string, ColorValue>;
   folders?: ColorValue;
   filetypes?: ColorValue | Record<string, ColorValue>;
@@ -17,10 +18,10 @@ export type ColorConfig = {
 /** What the config can name: Frost's palette, its file-type kinds and its icons. */
 export type Catalog = { palette: Token[]; categories: string[]; names: string[] };
 /** What a single icon is, for deciding which override applies to it. */
-export type IconInfo = { name: string; token: Token | undefined; category: string | undefined; folder: boolean; filetype: boolean };
+export type IconInfo = { name: string; token: Token | undefined; category: string | undefined; app: boolean; folder: boolean; filetype: boolean };
 
-export const SCHEMA_URL = "https://raw.githubusercontent.com/thissayantan/frost-icon-theme/main/schema/frost-colors.schema.json";
-export const TOP_KEYS = ["$schema", "version", "description", "palette", "folders", "filetypes", "icons"];
+export const SCHEMA_URL = "https://raw.githubusercontent.com/oliverkky/frost-icon-theme/main/schema/frost-colors.schema.json";
+export const TOP_KEYS = ["$schema", "version", "description", "appColors", "palette", "folders", "filetypes", "icons"];
 export const MIN_CONTRAST = 2.2; // white glyph on the deep end; built-in yellow (1.9:1) gets a lift shadow instead
 
 // ── colour maths ─────────────────────────────────────────────────────────────
@@ -134,6 +135,8 @@ export function validate(cfg: unknown, cat: Catalog): string[] {
   for (const k of Object.keys(c)) if (!TOP_KEYS.includes(k)) errors.push(unknown("top level", k, TOP_KEYS.slice(1)));
   if (c.version !== undefined && c.version !== 1) errors.push(`version: ${JSON.stringify(c.version)} — this Frost understands version 1`);
   if (c.description !== undefined && typeof c.description !== "string") errors.push("description: expected text");
+  if (c.appColors !== undefined && c.appColors !== "theme" && c.appColors !== "default")
+    errors.push('appColors: expected "theme" or "default"');
   const map = (key: string, valid: string[]) => {
     const v = c[key];
     if (v === undefined) return;
@@ -178,10 +181,13 @@ export function makeRecolor(config: ColorConfig, palette: Token[]): Recolor {
   for (const [k, p] of icons) warn(`icons.${k}`, p);
 
   const apply = (i: IconInfo, svg: string): string => {
+    // A named override still wins when apps opt out of the shared palette.
+    const keepApp = i.app && config.appColors === "default";
+    if (keepApp && !icons.has(i.name)) return svg;
     const own = icons.get(i.name) ?? (i.folder ? folders : undefined) ?? (i.filetype ? ftCat.get(i.category ?? "") ?? ftAll : undefined);
     const subst = new Map<string, string>();
     for (const t of palette) {
-      const p = own && t.name === i.token?.name ? own : global.get(t.name);
+      const p = own && t.name === i.token?.name ? own : keepApp ? undefined : global.get(t.name);
       if (p) { subst.set(t.light, p.light); subst.set(t.deep, p.deep); }
     }
     if (!subst.size) return svg;

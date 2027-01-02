@@ -19,7 +19,8 @@
     <path id="plate-shape-16" d="M24 32H104V40H24Z M24 48H104V96H24Z"/>
     <path id="plate-shape-24" d="M26.667 42.667v-2.667q0 -13.333 13.333 -13.333h48q13.333 0 13.333 13.333v2.667z M26.667 48h74.666v40q0 13.333 -13.333 13.333h-48q-13.333 0 -13.333 -13.333z"/>
     <g id="glyph-16" transform="scale(8)"><path d="M4 11V9l2 -1 2 1 2 -2 2 1v3Z" fill="#FFFFFF"/></g>
-    <clipPath id="plate-clip"><use xlink:href="#plate-shape"/></clipPath>
+    <path id="plate-shape-22" d="M29.091 40.727V37.818Q29.091 29.091 37.818 29.091H90.182Q98.909 29.091 98.909 37.818V40.727Z M29.091 46.545H98.909V90.182Q98.909 98.909 90.182 98.909H37.818Q29.091 98.909 29.091 90.182Z"/>
+    <mask id="plate-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><use xlink:href="#plate-shape" fill="#FFFFFF"/></mask>
     <filter id="blur-shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
     <filter id="blur-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
     <filter id="blur-frost" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
@@ -28,9 +29,9 @@
   <ellipse id="shadow" cx="64" cy="113" rx="42" ry="4" fill="#000000" opacity=".12" filter="url(#blur-shadow)"/>
   <use id="glow" xlink:href="#back-shape" transform="translate(0 4)" opacity=".23" filter="url(#blur-glow)"/>
   <use id="back" xlink:href="#back-shape"/>
-  <g id="frost" clip-path="url(#plate-clip)"><use xlink:href="#back-shape" filter="url(#blur-frost)"/></g>
+  <g id="frost" mask="url(#plate-mask)"><rect width="128" height="128" fill="none"/><use xlink:href="#back-shape" filter="url(#blur-frost)"/></g>
   <use id="plate" xlink:href="#plate-shape" fill="url(#plate-fill)"/>
-  <g id="rim" clip-path="url(#plate-clip)">
+  <g id="rim" mask="url(#plate-mask)">
     <use xlink:href="#plate-shape" fill="none" stroke="url(#rim-stroke)" stroke-width="3"/>
   </g>
   <g id="glyph">

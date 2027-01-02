@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/thissayantan/frost-icon-theme/main/schema/frost-colors.schema.json",
+  "$id": "https://raw.githubusercontent.com/oliverkky/frost-icon-theme/main/schema/frost-colors.schema.json",
   "title": "Frost colours",
   "description": "Recolour the Frost icon theme. Leave out anything you want to keep. Install with: sh install.sh --colors frost.colors.json",
   "type": "object",
@@ -17,9 +17,17 @@
       "type": "string",
       "description": "A note for yourself: what this colour set is."
     },
+    "appColors": {
+      "enum": [
+        "theme",
+        "default"
+      ],
+      "default": "theme",
+      "description": "Use the theme palette for apps or keep their original Frost colours. Individual icon overrides still apply."
+    },
     "palette": {
       "type": "object",
-      "description": "Recolour a palette colour everywhere it is used.",
+      "description": "Recolour a palette colour across the theme.",
       "additionalProperties": false,
       "properties": {
         "blue": {
@@ -168,6 +176,60 @@
       "description": "One specific icon, by its icon name.",
       "additionalProperties": false,
       "properties": {
+        "OrcaSlicer": {
+          "$ref": "#/$defs/colour"
+        },
+        "Rack": {
+          "$ref": "#/$defs/colour"
+        },
+        "ai.storyteller.cadcraft": {
+          "$ref": "#/$defs/colour"
+        },
+        "ai.storyteller.craft-anything": {
+          "$ref": "#/$defs/colour"
+        },
+        "ai.storyteller.deckcraft": {
+          "$ref": "#/$defs/colour"
+        },
+        "ai.storyteller.designcraft": {
+          "$ref": "#/$defs/colour"
+        },
+        "ai.storyteller.effectcraft": {
+          "$ref": "#/$defs/colour"
+        },
+        "ai.storyteller.figcraft": {
+          "$ref": "#/$defs/colour"
+        },
+        "ai.storyteller.filmcraft": {
+          "$ref": "#/$defs/colour"
+        },
+        "ai.storyteller.gridcraft": {
+          "$ref": "#/$defs/colour"
+        },
+        "ai.storyteller.lightcraft": {
+          "$ref": "#/$defs/colour"
+        },
+        "ai.storyteller.pdfcraft": {
+          "$ref": "#/$defs/colour"
+        },
+        "ai.storyteller.photocraft": {
+          "$ref": "#/$defs/colour"
+        },
+        "ai.storyteller.soundcraft": {
+          "$ref": "#/$defs/colour"
+        },
+        "ai.storyteller.vectorcraft": {
+          "$ref": "#/$defs/colour"
+        },
+        "ai.storyteller.wordcraft": {
+          "$ref": "#/$defs/colour"
+        },
+        "anki": {
+          "$ref": "#/$defs/colour"
+        },
+        "antigravity-ide": {
+          "$ref": "#/$defs/colour"
+        },
         "application-certificate": {
           "$ref": "#/$defs/colour"
         },
@@ -342,6 +404,9 @@
         "application-zstd": {
           "$ref": "#/$defs/colour"
         },
+        "applications-system": {
+          "$ref": "#/$defs/colour"
+        },
         "ark": {
           "$ref": "#/$defs/colour"
         },
@@ -363,7 +428,34 @@
         "audio-x-generic": {
           "$ref": "#/$defs/colour"
         },
+        "bias-fx-2": {
+          "$ref": "#/$defs/colour"
+        },
+        "blender": {
+          "$ref": "#/$defs/colour"
+        },
+        "blueman": {
+          "$ref": "#/$defs/colour"
+        },
+        "blueman-device": {
+          "$ref": "#/$defs/colour"
+        },
+        "brave-browser": {
+          "$ref": "#/$defs/colour"
+        },
         "btop": {
+          "$ref": "#/$defs/colour"
+        },
+        "carla": {
+          "$ref": "#/$defs/colour"
+        },
+        "carla-control": {
+          "$ref": "#/$defs/colour"
+        },
+        "cockos-reaper": {
+          "$ref": "#/$defs/colour"
+        },
+        "com.heroicgameslauncher.hgl": {
           "$ref": "#/$defs/colour"
         },
         "com.mattjakeman.ExtensionManager": {
@@ -372,13 +464,31 @@
         "com.mitchellh.ghostty": {
           "$ref": "#/$defs/colour"
         },
+        "com.obsproject.Studio": {
+          "$ref": "#/$defs/colour"
+        },
         "com.system76.CosmicPlayer": {
+          "$ref": "#/$defs/colour"
+        },
+        "com.t3tools.T3Code": {
+          "$ref": "#/$defs/colour"
+        },
+        "cups": {
           "$ref": "#/$defs/colour"
         },
         "desktop-security-center": {
           "$ref": "#/$defs/colour"
         },
+        "discord": {
+          "$ref": "#/$defs/colour"
+        },
         "elisa": {
+          "$ref": "#/$defs/colour"
+        },
+        "excalidraw": {
+          "$ref": "#/$defs/colour"
+        },
+        "firefox": {
           "$ref": "#/$defs/colour"
         },
         "firmware-updater": {
@@ -432,6 +542,12 @@
         "font-x-generic": {
           "$ref": "#/$defs/colour"
         },
+        "gimp": {
+          "$ref": "#/$defs/colour"
+        },
+        "gvim": {
+          "$ref": "#/$defs/colour"
+        },
         "htop": {
           "$ref": "#/$defs/colour"
         },
@@ -468,13 +584,52 @@
         "image-x-generic": {
           "$ref": "#/$defs/colour"
         },
+        "io.github.dp0sk.Crosspipe": {
+          "$ref": "#/$defs/colour"
+        },
+        "io.missioncenter.MissionCenter": {
+          "$ref": "#/$defs/colour"
+        },
         "kdeconnect": {
+          "$ref": "#/$defs/colour"
+        },
+        "kitty": {
+          "$ref": "#/$defs/colour"
+        },
+        "libreoffice-base": {
+          "$ref": "#/$defs/colour"
+        },
+        "libreoffice-calc": {
+          "$ref": "#/$defs/colour"
+        },
+        "libreoffice-draw": {
+          "$ref": "#/$defs/colour"
+        },
+        "libreoffice-impress": {
+          "$ref": "#/$defs/colour"
+        },
+        "libreoffice-math": {
+          "$ref": "#/$defs/colour"
+        },
+        "libreoffice-startcenter": {
+          "$ref": "#/$defs/colour"
+        },
+        "libreoffice-writer": {
+          "$ref": "#/$defs/colour"
+        },
+        "librepods": {
+          "$ref": "#/$defs/colour"
+        },
+        "lm-studio": {
           "$ref": "#/$defs/colour"
         },
         "media-optical": {
           "$ref": "#/$defs/colour"
         },
         "message-rfc822": {
+          "$ref": "#/$defs/colour"
+        },
+        "multimedia-photo-viewer": {
           "$ref": "#/$defs/colour"
         },
         "net.nokyan.Resources": {
@@ -486,13 +641,31 @@
         "network-workgroup": {
           "$ref": "#/$defs/colour"
         },
+        "nix-snowflake": {
+          "$ref": "#/$defs/colour"
+        },
+        "nvim": {
+          "$ref": "#/$defs/colour"
+        },
+        "obsidian": {
+          "$ref": "#/$defs/colour"
+        },
+        "org.gnome.Boxes": {
+          "$ref": "#/$defs/colour"
+        },
         "org.gnome.Calculator": {
+          "$ref": "#/$defs/colour"
+        },
+        "org.gnome.Calendar": {
           "$ref": "#/$defs/colour"
         },
         "org.gnome.Characters": {
           "$ref": "#/$defs/colour"
         },
         "org.gnome.DiskUtility": {
+          "$ref": "#/$defs/colour"
+        },
+        "org.gnome.FileRoller": {
           "$ref": "#/$defs/colour"
         },
         "org.gnome.Logs": {
@@ -516,6 +689,9 @@
         "org.gnome.Settings": {
           "$ref": "#/$defs/colour"
         },
+        "org.gnome.Snapshot": {
+          "$ref": "#/$defs/colour"
+        },
         "org.gnome.Software": {
           "$ref": "#/$defs/colour"
         },
@@ -523,6 +699,9 @@
           "$ref": "#/$defs/colour"
         },
         "org.gnome.TextEditor": {
+          "$ref": "#/$defs/colour"
+        },
+        "org.gnome.Weather": {
           "$ref": "#/$defs/colour"
         },
         "org.gnome.Yelp": {
@@ -543,6 +722,27 @@
         "org.gnome.tweaks": {
           "$ref": "#/$defs/colour"
         },
+        "org.inkscape.Inkscape": {
+          "$ref": "#/$defs/colour"
+        },
+        "org.prismlauncher.PrismLauncher": {
+          "$ref": "#/$defs/colour"
+        },
+        "org.pulseaudio.pavucontrol": {
+          "$ref": "#/$defs/colour"
+        },
+        "org.quickshell": {
+          "$ref": "#/$defs/colour"
+        },
+        "org.remmina.Remmina": {
+          "$ref": "#/$defs/colour"
+        },
+        "org.rncbc.qpwgraph": {
+          "$ref": "#/$defs/colour"
+        },
+        "org.wireshark.Wireshark": {
+          "$ref": "#/$defs/colour"
+        },
         "package-x-generic": {
           "$ref": "#/$defs/colour"
         },
@@ -552,7 +752,19 @@
         "preferences-system-network": {
           "$ref": "#/$defs/colour"
         },
+        "printer": {
+          "$ref": "#/$defs/colour"
+        },
+        "raysession": {
+          "$ref": "#/$defs/colour"
+        },
         "snap-store": {
+          "$ref": "#/$defs/colour"
+        },
+        "steam": {
+          "$ref": "#/$defs/colour"
+        },
+        "steven-slate-audio-center": {
           "$ref": "#/$defs/colour"
         },
         "system-software-update": {
@@ -681,6 +893,15 @@
         "text-x-vim": {
           "$ref": "#/$defs/colour"
         },
+        "thunderbird": {
+          "$ref": "#/$defs/colour"
+        },
+        "tone3000": {
+          "$ref": "#/$defs/colour"
+        },
+        "transmission-gtk": {
+          "$ref": "#/$defs/colour"
+        },
         "user-bookmarks": {
           "$ref": "#/$defs/colour"
         },
@@ -714,7 +935,25 @@
         "video-x-matroska": {
           "$ref": "#/$defs/colour"
         },
+        "virt-manager": {
+          "$ref": "#/$defs/colour"
+        },
+        "virt-viewer": {
+          "$ref": "#/$defs/colour"
+        },
+        "vlc": {
+          "$ref": "#/$defs/colour"
+        },
+        "waypaper": {
+          "$ref": "#/$defs/colour"
+        },
         "win11-clipboard-history": {
+          "$ref": "#/$defs/colour"
+        },
+        "wine": {
+          "$ref": "#/$defs/colour"
+        },
+        "winetricks": {
           "$ref": "#/$defs/colour"
         },
         "x-office-addressbook": {
@@ -730,6 +969,12 @@
           "$ref": "#/$defs/colour"
         },
         "x-office-spreadsheet": {
+          "$ref": "#/$defs/colour"
+        },
+        "xterm-color_48x48": {
+          "$ref": "#/$defs/colour"
+        },
+        "zed": {
           "$ref": "#/$defs/colour"
         }
       }

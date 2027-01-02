@@ -4,7 +4,7 @@ A frosted-glass icon theme for Linux that can share your desktop’s wallpaper c
 
 ![A Wallust palette applied to the same folders and files in dark and light file-manager previews](docs/wallust.png)
 
-This fork of [Sayantan’s Frost](https://github.com/thissayantan/frost-icon-theme) adds Wallust support, aligns the folder and app templates, and redraws details that used to disappear at small sizes. It includes **18 places, 36 apps, 134 file types and 84 status icons**.
+This fork of [Sayantan’s Frost](https://github.com/thissayantan/frost-icon-theme) adds Wallust support, aligns the folder and app templates, and redraws details that used to disappear at small sizes. It includes **18 places, 115 apps, 134 file types and 84 status icons**.
 
 [Theme overview](docs/showcase.png) · [Before and after](docs/frost-comparison.png) · [Size comparison](docs/preview-sizes.png) · [All file types](docs/preview-filetypes.png)
 
@@ -54,6 +54,18 @@ sh install.sh --from dist
 
 For another Wallust or pywal JSON export, use `--colors "wallust:/path/to/colors.json"`. The export should contain a `colors` object with `color0` through `color15` in `#RRGGBB` format.
 
+### Keep app colours recognisable
+
+Frost normally applies your palette to everything. Add `--app-colors default` to keep the original Frost colours for applications, including Files. Folders and file types still follow your wallpaper. Use `--app-colors theme` to apply the palette to apps again.
+
+```sh
+bun run preview --colors wallust --app-colors default --grid --size 96 --only folder-music,application-pdf,firefox,discord,blender,steam
+bun run build --colors wallust --app-colors default
+sh install.sh --from dist
+```
+
+The same switch works with presets and custom palettes. In the colour builder, select **Keep original Frost app colours**. In a JSON config, set `"appColors": "default"`. A specific entry in `icons` always wins, so you can still give an individual app a custom colour.
+
 ### Try a different image
 
 With Wallust and ImageMagick installed, preview any local image without changing your desktop or terminal colours.
@@ -74,6 +86,13 @@ bun run build --colors wallust && sh install.sh --from dist
 ```
 
 Some apps cache icons until they restart. The separate NixOS integration for GTK and Quickshell updates the `Frost-Wallust` and `Frost-Apps` SVG themes together. If your system already runs `update-frost-theme`, use that hook alone. It reads this checkout from `~/proj/frost-icon-theme` or `FROST_CHECKOUT`.
+
+The NixOS updater remembers your selection in `$XDG_CONFIG_HOME/frost/app-colors` (usually `~/.config/frost/app-colors`). Run either command once to update GTK and Quickshell. Subsequent wallpaper changes keep that choice.
+
+```sh
+update-frost-theme --app-colors default  # Original Frost app colours
+update-frost-theme --app-colors theme    # Wallpaper colours for apps
+```
 
 ## Choose your own colours
 
@@ -110,6 +129,8 @@ bun run test
 bun run preview --from-src --only folder,user-home,folder-download --sizes 16,24,48,128
 bun run verify
 ```
+
+To see which installed launchers use Frost, run `bun run inventory`. For the NixOS integration, use `bun run inventory --theme Frost-Wallust` or `bun run inventory --theme Frost-Apps`. The inventory follows XDG search order, including Nix profiles and Wine subdirectories.
 
 Run `verify` after a build. It checks the generated theme, GTK lookups and MIME associations. It needs GTK 4 with Python GObject bindings, `gtk-update-icon-cache` and `update-mime-database`. KDE and Qt checks run when their tools are available.
 

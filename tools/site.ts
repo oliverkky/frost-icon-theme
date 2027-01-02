@@ -10,8 +10,6 @@ import { SCHEMA_URL } from "./colors-core";
 import { DIST, ROOT, derive, sources } from "./lib";
 
 const OUT = join(DIST, "site");
-const PAGE_URL = "https://thissayantan.github.io/frost-icon-theme/";
-const INSTALL = "https://raw.githubusercontent.com/thissayantan/frost-icon-theme/main/install.sh";
 
 /** The scene on the preview stage: what a Files window and a dock would show. Label = what a person reads. */
 const STAGE = {
@@ -30,13 +28,13 @@ export function buildSite() {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(join(OUT, "icons"), { recursive: true });
   const cat = catalog(), uses = usedFor(), cats = categories();
-  const icons: Record<string, { token?: string; category?: string; folder: boolean; filetype: boolean }> = {};
+  const icons: Record<string, { token?: string; category?: string; app: boolean; folder: boolean; filetype: boolean }> = {};
   const sampleOf = new Map<string, string>();
   for (const s of sources()) {
     const svg = derive(s, 128);
     writeFileSync(join(OUT, "icons", `${s.name}.svg`), svg);
     const i = info(s);
-    icons[s.name] = { token: i.token?.name, category: i.category, folder: i.folder, filetype: i.filetype };
+    icons[s.name] = { token: i.token?.name, category: i.category, app: i.app, folder: i.folder, filetype: i.filetype };
     if (i.category && (!sampleOf.has(i.category) || /generic$/.test(s.name))) sampleOf.set(i.category, s.name);
   }
   const order = ["warm", "forest", "ocean", "pastel", "mono"], rank = (f: string) => (order.includes(f.slice(0, -5)) ? order.indexOf(f.slice(0, -5)) : 99);
@@ -45,7 +43,7 @@ export function buildSite() {
     return [f.slice(0, -5), c];
   }));
   const data = {
-    pageUrl: PAGE_URL, installUrl: INSTALL, schemaUrl: SCHEMA_URL,
+    schemaUrl: SCHEMA_URL,
     palette: cat.palette.map((t) => ({ ...t, usedFor: uses.get(t.name) ?? "" })),
     categories: cat.categories.map((c) => ({ name: c, token: cats.get(c), sample: sampleOf.get(c) })),
     names: cat.names.sort(), icons, stage: STAGE, presets,

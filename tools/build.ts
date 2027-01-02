@@ -137,10 +137,15 @@ export async function build(): Promise<{ icons: number; files: number; deduped: 
 
 /** `--colors FILE|PRESET` (ADR-007): recolour this build. Exits with the config's problems if it is invalid. */
 export function useColors(arg: string | undefined): Resolved | null {
-  if (!arg) return null;
-  try { custom = applyColors(arg); } catch (e) { console.error(`✗ ${(e as Error).message}`); process.exit(1); }
+  try {
+    const mode = process.argv.includes("--app-colors") ? flag("app-colors") ?? "" : undefined;
+    if (mode !== undefined && mode !== "default" && mode !== "theme") throw new Error("--app-colors expects default or theme");
+    if (mode && (!arg || arg.startsWith("--"))) throw new Error("--app-colors needs --colors FILE|PRESET|wallust");
+    if (!arg) return null;
+    custom = applyColors(arg, mode);
+  } catch (e) { console.error(`✗ ${(e as Error).message}`); process.exit(1); }
   for (const w of custom.warnings) console.warn(`⚠ ${w}`);
-  console.log(`colours: ${custom.file}`);
+  console.log(`colours: ${custom.file} (apps: ${custom.config.appColors ?? "theme"})`);
   return custom;
 }
 

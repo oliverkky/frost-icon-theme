@@ -19,7 +19,7 @@ const toPair = (v: ColorValue): Pair => toPairWith(v, palette());
 export const tokenOf = (svg: string): Token | undefined => tokenOfWith(svg, palette());
 
 export function info(src: Source, svg = readFileSync(src.file, "utf8")): IconInfo {
-  return { name: src.name, token: tokenOf(svg), folder: isFolder(src), filetype: src.context === "mimetypes", category: categoryOf(svg) };
+  return { name: src.name, app: src.context === "apps", token: tokenOf(svg), folder: isFolder(src), filetype: src.context === "mimetypes", category: categoryOf(svg) };
 }
 
 /** Every file-type category and its token, read from the generated sources. */
@@ -47,7 +47,7 @@ export function presetPath(arg: string): string {
   throw new Error(`--colors ${arg}: no such file, and no preset presets/${basename(preset)}`);
 }
 
-export function resolve(file: string): Resolved {
+export function resolve(file: string, appColors?: ColorConfig["appColors"]): Resolved {
   let config: ColorConfig;
   if (file === "wallust" || file.startsWith("wallust:")) {
     const input = file.slice("wallust:".length);
@@ -60,13 +60,14 @@ export function resolve(file: string): Resolved {
   }
   const errors = validate(config);
   if (errors.length) throw new Error(`${file}:\n  ${errors.join("\n  ")}`);
+  if (appColors !== undefined) config.appColors = appColors;
   const r = makeRecolor(config, palette());
   return { config, file, warnings: r.warnings, recolor: (src, svg) => r.apply(info(src, svg), svg) };
 }
 
 /** Load a config (path or preset name) and install it into derive(). Returns it for the caller to report. */
-export function applyColors(arg: string): Resolved {
-  const r = resolve(presetPath(arg));
+export function applyColors(arg: string, appColors?: ColorConfig["appColors"]): Resolved {
+  const r = resolve(presetPath(arg), appColors);
   setRecolor(r.recolor);
   return r;
 }
@@ -87,7 +88,8 @@ export function schema(): object {
       $schema: { type: "string" },
       version: { const: 1, description: "Format version." },
       description: { type: "string", description: "A note for yourself: what this colour set is." },
-      palette: obj(tokens, "Recolour a palette colour everywhere it is used."),
+      appColors: { enum: ["theme", "default"], default: "theme", description: "Use the theme palette for apps or keep their original Frost colours. Individual icon overrides still apply." },
+      palette: obj(tokens, "Recolour a palette colour across the theme."),
       folders: { ...colour, description: "Every folder (Home, Documents, Downloads…)." },
       filetypes: { description: "One colour for every file type, or a colour per kind of file.", anyOf: [colour, obj(cats, "Per kind of file.")] },
       icons: obj(names, "One specific icon, by its icon name."),
@@ -117,6 +119,7 @@ if (import.meta.main) {
       const show = (k: string, v: ColorValue) => { const p = toPair(v); console.log(`  ${k.padEnd(24)} ${p.light} → ${p.deep}`); };
       console.log(`${r.file}: ok`);
       for (const [k, v] of Object.entries(c.palette ?? {})) show(`palette.${k}`, v);
+      if (c.appColors) console.log(`  appColors: ${c.appColors}`);
       if (c.folders) show("folders", c.folders);
       if (typeof c.filetypes === "string" || (c.filetypes && "light" in c.filetypes)) show("filetypes", c.filetypes as ColorValue);
       else for (const [k, v] of Object.entries(c.filetypes ?? {})) show(`filetypes.${k}`, v as ColorValue);
